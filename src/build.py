@@ -30,9 +30,9 @@ def ic(n, cls="i"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{P[n]}</g></svg>'
 
 
-# ---------- логотип: слово «Даур» стоит на поднятой платформе ----------
+# ---------- логотип клиента: круглый знак, рядом имя ----------
 def logo(cls=""):
-    return f'<a class="logo {cls}" href="/" aria-label="{BRAND} — на главную"><span>Эвакуатор</span><b>Даур</b></a>'
+    return f'<a class="logo {cls}" href="/" aria-label="{BRAND} — на главную"><img src="/assets/img/logo-144.webp" width="62" height="62" alt=""><span>Эвакуатор <b>Даур</b></span></a>'
 
 NAV = [("/evakuator/", "Эвакуатор"), ("/manipulyator/", "Манипулятор"), ("/2v1/", "2 в 1"), ("/mezhgorod/", "Межгород"), ("/rajony/", "Районы"), ("/voprosy/", "Вопросы"), ("/kontakty/", "Контакты")]
 NB = lambda t: re.sub(r"(?<![А-Яа-я0-9])([А-Яа-я0-9]{1,3}) ", "\\1\u00a0", t).replace(" —", "\u00a0—")
@@ -62,7 +62,7 @@ def footer():
 <div class="ftr-c">{wa("Написать в WhatsApp", "btn btn-w")}{geo_btn("btn btn-o")}</div><p class="geo-s" data-geo-s aria-live="polite"></p>
 <div class="ftr-g"><div><h4>Эвакуатор</h4><ul>{e}</ul></div><div><h4>Манипулятор</h4><ul>{m}</ul></div>
 <div><h4>Сайт</h4><ul><li><a href="/mezhgorod/">Межгород</a></li><li><a href="/rajony/">Районы и область</a></li><li><a href="/sovety/">Советы водителям</a></li><li><a href="/voprosy/">Вопросы</a></li><li><a href="/kontakty/">Контакты</a></li><li><a href="/prilozhenie/" data-install>Скачать приложение</a></li></ul></div></div>
-<div class="ftr-b"><span>© {datetime.date.today().year} {BRAND}</span><a href="/politika/">Политика конфиденциальности</a><a href="{DEV_URL}" target="_blank" rel="noopener">Разработка и продвижение сайта {DEV_NAME}</a></div></div></footer>
+<div class="ftr-b"><img src="/assets/img/logo-480.webp" width="150" height="150" loading="lazy" decoding="async" alt="Логотип «Эвакуатор Даур»: крюк крана, быстрая помощь и эвакуация"><span>© {datetime.date.today().year} {BRAND}</span><a href="/politika/">Политика конфиденциальности</a><a href="{DEV_URL}" target="_blank" rel="noopener">Разработка и продвижение сайта {DEV_NAME}</a></div></div></footer>
 <div class="fl" aria-label="Навигация по странице"><button class="fl-b fl-back" type="button" aria-label="Назад" hidden>{ic("back")}</button><button class="fl-b fl-top" type="button" aria-label="Наверх" hidden>{ic("up")}</button></div>
 <div class="fab"><a class="fab-b fab-tel" href="tel:{TEL}" data-ev="call" aria-label="Позвонить {PHONE_LOCAL}">{ic("phone")}<span>Позвонить</span></a><a class="fab-b fab-wa" href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa" aria-label="Написать в WhatsApp">{ic("wa")}<span>WhatsApp</span></a><button class="fab-b fl-chat" type="button" aria-label="Онлайн-диспетчер: задать вопрос" aria-controls="chat" aria-expanded="false">{ic("head")}<span>Диспетчер онлайн</span></button></div>
 <section class="chat" id="chat" role="dialog" aria-label="Онлайн-диспетчер" hidden><div class="chat-h"><b>Онлайн-диспетчер</b><small>Подскажет по вызову и по грузу</small><button class="chat-x" type="button" aria-label="Закрыть чат">{ic("close")}</button></div>
@@ -113,7 +113,7 @@ def page(url, title, desc, body, cur="", ld=(), crumbs=None, og=None, og_title=N
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{full}"><meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#d8180e"><meta name="geo.region" content="{GEO_REGION}"><meta name="geo.placename" content="{CITY}">
+<meta name="theme-color" content="#080d0d"><meta name="geo.region" content="{GEO_REGION}"><meta name="geo.placename" content="{CITY}">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_KZ"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{full}">
 <meta property="og:image" content="{SITE}/assets/img/og/{og}.jpg?v={VER}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -147,10 +147,10 @@ def hook(x, y, k=1.0):
 def rig():
     d = f'''<svg class="rig rig-d" viewBox="0 0 1440 690" aria-hidden="true" focusable="false">
 <g class="hang" style="transform-origin:970px -200px"><path d="M970-400V22" stroke="#fff" stroke-width="7" fill="none"/>{hook(970, 28)}<path d="M974 62 584 139M974 62 1356 139" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><text x="570" y="204" font-size="78.8" fill="#fff">МАНИПУЛЯТОР</text></g>
-<g transform="rotate(-8 30 585)"><rect x="-900" y="592" width="2215" height="24" fill="#111"/><path d="M8 592h-58l38-50z" fill="#111"/><text class="ride" x="24" y="585" font-size="149.8" fill="#fff">ЭВАКУАТОР</text></g></svg>'''
+<g transform="rotate(-8 30 585)"><rect x="-900" y="592" width="2215" height="24" fill="#9fee03"/><path d="M8 592h-58l38-50z" fill="#9fee03"/><text class="ride" x="24" y="585" font-size="149.8" fill="#fff">ЭВАКУАТОР</text></g></svg>'''
     m = f'''<svg class="rig rig-m" viewBox="0 0 390 262" aria-hidden="true" focusable="false">
 <g class="hang" style="transform-origin:195px -90px"><path d="M195-200V12" stroke="#fff" stroke-width="3.500" fill="none"/>{hook(195, 15, .45)}<path d="M197 31 33 64M197 31 357 64" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><text x="27" y="92" font-size="33.1" fill="#fff">МАНИПУЛЯТОР</text></g>
-<g transform="rotate(-8 14 236)"><rect x="-200" y="239" width="580" height="10" fill="#111"/><text class="ride" x="16" y="236" font-size="42.7" fill="#fff">ЭВАКУАТОР</text></g></svg>'''
+<g transform="rotate(-8 14 236)"><rect x="-200" y="239" width="580" height="10" fill="#9fee03"/><text class="ride" x="16" y="236" font-size="42.7" fill="#fff">ЭВАКУАТОР</text></g></svg>'''
     return d + m
 def hero():
     return f'''<section class="hero"><div class="wrap"><h1 class="sr">Эвакуатор и манипулятор в Таразе</h1>{rig()}
@@ -237,7 +237,7 @@ def build_hubs():
 def build_two():
     h1 = "Эвакуатор-манипулятор 2 в 1 в Таразе"; lead = "Грузовик с ровной платформой и краном. Везёт автомобиль, поднимает груз, достаёт машину из кювета."
     fq = FAQ[2:3] + FAQ[5:6] + [("Когда нужен именно эвакуатор-манипулятор?", "Когда автомобиль не катится, лежит в кювете или стоит вплотную к другим машинам. А ещё когда нужно привезти тяжёлый груз и сразу его снять."), ("Это дороже обычного эвакуатора?", "Цена зависит от задачи. Если машина на ходу и нужна только платформа, считаем как обычную эвакуацию. Если нужен кран, скажем об этом и назовём сумму до выезда.")] + FAQ[1:2]
-    body = f"""{ph(h1, lead, "manip")}{two(False)}{call("легковой автомобиль", "колёса не крутятся")}{split()}{sec("Спрашивают чаще всего", qa(fq), "", "sec-g")}"""
+    body = f"""{ph(h1, lead, "manip")}{call("легковой автомобиль", "колёса не крутятся")}{two(False)}{split()}{sec("Спрашивают чаще всего", qa(fq), "", "sec-g")}"""
     write("/2v1/", page("/2v1/", f"Эвакуатор-манипулятор 2 в 1 в Таразе — {BRAND}", f"{lead} Тараз, Жамбылская область, межгород. Тел. {PHONE_LOCAL}.", body, "/2v1/", [ld_svc(h1, lead, "/2v1/", "Эвакуатор-манипулятор"), ld_faq(fq)], crumbs=[("/2v1/", "2 в 1")], og_title="Эвакуатор-манипулятор 2 в 1"))
 
 def build_mezhgorod():
@@ -337,7 +337,7 @@ def build_meta():
     ll += ["", "## Как вызвать"] + [f"- {t}: {d}" for t, d in STEPS] + ["", "## Советы"] + [f"- [{a['title']}]({SITE}/sovety/{a['slug']}/): {a['desc']}" for a in GUIDES] + ["", "## Частые вопросы"] + [f"- {q} {a}" for q, a in FAQ + CARS_EXTRA]
     (DIST / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({"id": "/", "name": f"{BRAND}, Тараз", "short_name": "Даур", "lang": "ru", "description": "Эвакуатор и манипулятор в Таразе: звонок, WhatsApp и геолокация в одно касание.",
-        "start_url": "/?source=app", "scope": "/", "display": "standalone", "orientation": "portrait", "background_color": "#d8180e", "theme_color": "#d8180e", "categories": ["business", "utilities"],
+        "start_url": "/?source=app", "scope": "/", "display": "standalone", "orientation": "portrait", "background_color": "#080d0d", "theme_color": "#080d0d", "categories": ["business", "utilities"],
         "icons": [{"src": f"/icon-192.png?v={VER}", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": f"/icon-512.png?v={VER}", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": f"/icon-maskable-512.png?v={VER}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
         "shortcuts": [{"name": "Отправить геолокацию", "short_name": "Геолокация", "url": "/?do=geo"}, {"name": "Эвакуатор", "url": "/evakuator/"}, {"name": "Манипулятор", "url": "/manipulyator/"}, {"name": "Онлайн-диспетчер", "short_name": "Диспетчер", "url": "/?chat=1"}]}, ensure_ascii=False), encoding="utf-8")
     (DIST / "sw.js").write_text(SW_JS.replace("__VER__", VER), encoding="utf-8")
