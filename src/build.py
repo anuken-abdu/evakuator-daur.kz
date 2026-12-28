@@ -30,19 +30,14 @@ def ic(n, cls="i"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{P[n]}</g></svg>'
 
 
-# ---------- логотип: буква Д из имени компании на синей плитке ----------
-MARK = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="16" fill="#0a3fe0"/><path fill="#fff" fill-rule="evenodd" d="M23 13h23v27.5h5V53h-9v-5H22v5h-9V40.500h3.300C20.500 35 22.500 27 23 13zm8 8c-.6 9-2.200 15-4.900 19.500H37V21z"/></svg>'
+# ---------- логотип: слово «Даур» стоит на поднятой платформе ----------
 def logo(cls=""):
-    return f'<a class="logo {cls}" href="/" aria-label="{BRAND} — на главную">{MARK}<span>Эвакуатор <b>Даур</b></span></a>'
-SCENE = json.loads((ROOT / "src/scene.json").read_text()); KARTA = json.loads((ROOT / "src/karta.json").read_text())
-def img3(n, ws, alt, sizes, wh, cls="", eager=False):
-    src = ", ".join(f"/assets/img/3d/{n}-{w}.webp?v={VER} {w}w" for w in ws)
-    return f'<img{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} src="/assets/img/3d/{n}-{ws[min(1, len(ws)-1)]}.webp?v={VER}" srcset="{src}" sizes="{sizes}" width="{wh[0]}" height="{wh[1]}" alt="{E(alt)}" {"" if eager is None else 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'}>'
+    return f'<a class="logo {cls}" href="/" aria-label="{BRAND} — на главную"><span>Эвакуатор</span><b>Даур</b></a>'
 
 NAV = [("/evakuator/", "Эвакуатор"), ("/manipulyator/", "Манипулятор"), ("/2v1/", "2 в 1"), ("/mezhgorod/", "Межгород"), ("/rajony/", "Районы"), ("/voprosy/", "Вопросы"), ("/kontakty/", "Контакты")]
 NB = lambda t: re.sub(r"(?<![А-Яа-я0-9])([А-Яа-я0-9]{1,3}) ", "\\1\u00a0", t).replace(" —", "\u00a0—")
 
-def tel(cls="btn btn-b", label=True):
+def tel(cls="btn btn-k", label=True):
     return f'<a class="{cls}" href="tel:{TEL}" data-ev="call" aria-label="Позвонить {PHONE_LOCAL}">{ic("phone")}<span>{PHONE_LOCAL}</span></a>'
 def wa(text="Написать в WhatsApp", cls="btn btn-w", extra="", msg=WA_TEXT):
     return f'<a class="{cls}" {extra} href="{WA_URL(msg)}" target="_blank" rel="noopener" data-ev="wa">{ic("wa")}<span>{text}</span></a>'
@@ -62,13 +57,15 @@ def footer():
     e = "".join(f'<li><a href="{URL_OF("evakuator", s)}">{s["short"]}</a></li>' for s in EVAK)
     m = "".join(f'<li><a href="{URL_OF("manipulyator", s)}">{s["short"]}</a></li>' for s in MANIP) + '<li><a href="/2v1/">Эвакуатор-манипулятор 2 в 1</a></li>'
     return f'''<footer class="ftr"><div class="wrap">
-<div class="ftr-g"><div class="ftr-a">{logo()}<p>{HOURS + ". " if HOURS else ""}{CITY}, Жамбылская область и весь Казахстан.</p></div>
-<div><h4>Эвакуатор</h4><ul>{e}</ul></div><div><h4>Манипулятор</h4><ul>{m}</ul></div>
+<p class="ftr-t">{HOURS + ". " if HOURS else ""}Скажите, где вы и что везём. Назовём цену до выезда.</p>
+<a class="ftr-ph" href="tel:{TEL}" data-ev="call" aria-label="Позвонить {PHONE_LOCAL}">{PHONE_LOCAL}</a>
+<div class="ftr-c">{wa("Написать в WhatsApp", "btn btn-w")}{geo_btn("btn btn-o")}</div><p class="geo-s" data-geo-s aria-live="polite"></p>
+<div class="ftr-g"><div><h4>Эвакуатор</h4><ul>{e}</ul></div><div><h4>Манипулятор</h4><ul>{m}</ul></div>
 <div><h4>Сайт</h4><ul><li><a href="/mezhgorod/">Межгород</a></li><li><a href="/rajony/">Районы и область</a></li><li><a href="/sovety/">Советы водителям</a></li><li><a href="/voprosy/">Вопросы</a></li><li><a href="/kontakty/">Контакты</a></li><li><a href="/prilozhenie/" data-install>Скачать приложение</a></li></ul></div></div>
 <div class="ftr-b"><span>© {datetime.date.today().year} {BRAND}</span><a href="/politika/">Политика конфиденциальности</a><a href="{DEV_URL}" target="_blank" rel="noopener">Разработка и продвижение сайта {DEV_NAME}</a></div></div></footer>
 <div class="fl" aria-label="Навигация по странице"><button class="fl-b fl-back" type="button" aria-label="Назад" hidden>{ic("back")}</button><button class="fl-b fl-top" type="button" aria-label="Наверх" hidden>{ic("up")}</button></div>
-<div class="fab"><a class="fab-b fab-wa" href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa" aria-label="Написать в WhatsApp">{ic("wa")}<span>WhatsApp</span></a><a class="fab-b fab-tel" href="tel:{TEL}" data-ev="call" aria-label="Позвонить {PHONE_LOCAL}">{ic("phone")}<span>Позвонить</span></a><button class="fab-b fl-chat" type="button" aria-label="Онлайн-диспетчер: задать вопрос" aria-controls="chat" aria-expanded="false">{ic("head")}<span>Диспетчер</span></button></div>
-<section class="chat" id="chat" role="dialog" aria-label="Онлайн-диспетчер" hidden><div class="chat-h"><span class="chat-av">{ic("head")}</span><b>Онлайн-диспетчер</b><small>Подскажет по вызову и по грузу</small><button class="chat-x" type="button" aria-label="Закрыть чат">{ic("close")}</button></div>
+<div class="fab"><a class="fab-b fab-tel" href="tel:{TEL}" data-ev="call" aria-label="Позвонить {PHONE_LOCAL}">{ic("phone")}<span>Позвонить</span></a><a class="fab-b fab-wa" href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa" aria-label="Написать в WhatsApp">{ic("wa")}<span>WhatsApp</span></a><button class="fab-b fl-chat" type="button" aria-label="Онлайн-диспетчер: задать вопрос" aria-controls="chat" aria-expanded="false">{ic("head")}<span>Диспетчер онлайн</span></button></div>
+<section class="chat" id="chat" role="dialog" aria-label="Онлайн-диспетчер" hidden><div class="chat-h"><b>Онлайн-диспетчер</b><small>Подскажет по вызову и по грузу</small><button class="chat-x" type="button" aria-label="Закрыть чат">{ic("close")}</button></div>
 <div class="chat-b" id="chatB" aria-live="polite"></div><div class="chat-q" id="chatQ"></div>
 <form class="chat-f" id="chatF" autocomplete="off"><label class="sr" for="chatI">Ваш вопрос</label><input id="chatI" type="text" maxlength="500" placeholder="Что случилось и где вы?"><button type="submit" aria-label="Отправить">{ic("send")}</button></form></section>'''
 
@@ -116,14 +113,14 @@ def page(url, title, desc, body, cur="", ld=(), crumbs=None, og=None, og_title=N
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{full}"><meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#f1f3f9"><meta name="geo.region" content="{GEO_REGION}"><meta name="geo.placename" content="{CITY}">
+<meta name="theme-color" content="#d8180e"><meta name="geo.region" content="{GEO_REGION}"><meta name="geo.placename" content="{CITY}">
 <meta property="og:type" content="website"><meta property="og:locale" content="ru_KZ"><meta property="og:site_name" content="{BRAND}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{full}">
 <meta property="og:image" content="{SITE}/assets/img/og/{og}.jpg?v={VER}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{BRAND}"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preload" href="/assets/fonts/mf-cyrillic-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/mf-cyrillic-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/dela-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/golos-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v={VER}">
 {"".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)}
 </head><body>
@@ -141,156 +138,171 @@ def write(url, content):
 
 # ---------- блоки ----------
 def sec(title, inner, sub="", cls="", link=None, hid=""):
-    lk = f'<a class="lnk" href="{link[1]}"><span>{link[0]}</span>{ic("arrow")}</a>' if link else ""
-    return f'''<section class="sec {cls}"{f' id="{hid}"' if hid else ""}><div class="wrap"><div class="sec-h"><h2>{NB(title)}</h2>{f"<p>{sub}</p>" if sub else ""}{lk}</div>{inner}</div></section>'''
+    lk = f'<a class="lnk" href="{link[1]}">{link[0]}</a>' if link else ""
+    return f'''<section class="sec {cls}"{f' id="{hid}"' if hid else ""}><div class="wrap"><div class="sec-h"><h2>{NB(title)}</h2>{f"<p>{sub}{' ' + lk if lk else ''}</p>" if sub or lk else ""}</div>{inner}</div></section>'''
 
-def rows(items, hub, exclude=None):
-    """Услуги строками во всю ширину: крупное название, пояснение, стрелка."""
-    return '<ul class="rw">' + "".join(f'<li><a href="{URL_OF(hub, s)}"><b>{NB(s["short"])}</b><span>{s["text"]}</span>{ic("arrow")}</a></li>' for s in items if s["slug"] != exclude) + "</ul>"
-def links(li): return '<ul class="rw rw-s">' + "".join(f'<li><a href="{u}"><b>{NB(t)}</b><span>{d}</span>{ic("arrow")}</a></li>' for u, t, d in li) + "</ul>"
-
-W3, H3 = SCENE["size"]
-ALT = {"evak": "Эвакуатор везёт белый автомобиль на платформе, кран сложен", "manip": "Кран манипулятора ставит поддон с блоками на платформу"}
-def shot(k, sizes, cls="", eager=False): return img3("daur-" + k, SCENE["daur-" + k], ALT[k], sizes, (W3, H3), cls, eager)
-
+# Первый экран: слова работают как груз. «Эвакуатор» заезжает на поднятую платформу, «Манипулятор» висит на крюке.
+def hook(x, y, k=1.0):
+    return f'<g transform="translate({x} {y}) scale({k})" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M0-6v14a11 11 0 1 1-12 11"/></g>'
+def rig():
+    d = f'''<svg class="rig rig-d" viewBox="0 0 1440 690" aria-hidden="true" focusable="false">
+<g class="hang" style="transform-origin:970px -200px"><path d="M970-400V22" stroke="#fff" stroke-width="7" fill="none"/>{hook(970, 28)}<path d="M974 62 584 139M974 62 1356 139" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/><text x="570" y="204" font-size="78.8" fill="#fff">МАНИПУЛЯТОР</text></g>
+<g transform="rotate(-8 30 585)"><rect x="-900" y="592" width="2215" height="24" fill="#111"/><path d="M8 592h-58l38-50z" fill="#111"/><text class="ride" x="24" y="585" font-size="149.8" fill="#fff">ЭВАКУАТОР</text></g></svg>'''
+    m = f'''<svg class="rig rig-m" viewBox="0 0 390 262" aria-hidden="true" focusable="false">
+<g class="hang" style="transform-origin:195px -90px"><path d="M195-200V12" stroke="#fff" stroke-width="3.500" fill="none"/>{hook(195, 15, .45)}<path d="M197 31 33 64M197 31 357 64" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><text x="27" y="92" font-size="33.1" fill="#fff">МАНИПУЛЯТОР</text></g>
+<g transform="rotate(-8 14 236)"><rect x="-200" y="239" width="580" height="10" fill="#111"/><text class="ride" x="16" y="236" font-size="42.7" fill="#fff">ЭВАКУАТОР</text></g></svg>'''
+    return d + m
 def hero():
-    """Первый экран: слово во всю ширину, машина стоит поверх букв. Переключатель показывает ту же машину в двух работах."""
-    im = "".join(shot(m["key"], "(min-width: 1141px) 72vw, 118vw", "hs-c" if i else "hs-c on", i == 0).replace("<img", f'<img data-c="{m["key"]}"', 1) for i, m in enumerate(MODES))
-    b = "".join(f'<button type="button" data-k="{m["key"]}" data-wa="{m["wa"]}" aria-pressed="{"false" if i else "true"}">{m["short"]}</button>' for i, m in enumerate(MODES))
-    t = "".join(f'<div data-p="{m["key"]}"{" hidden" if i else ""}><b>{m["name"]}</b><p>{m["text"]}</p></div>' for i, m in enumerate(MODES))
-    return f'''<section class="hero"><div class="wrap">
-<h1><span class="h1-a">Эвакуатор</span> <span class="h1-b">в&nbsp;Таразе и&nbsp;манипулятор в&nbsp;одной машине</span></h1>
-<div class="hs" style="--asp:{W3}/{H3}">{im}</div>
-<div class="hb"><div class="hb-l"><div class="md" role="group" aria-label="Что нужно">{b}</div><div class="md-t" aria-live="polite">{t}</div></div>
-<div class="hb-r">{tel("big")}<div class="hb-w">{wa("Написать в WhatsApp", "btn btn-w", "data-send")}{geo_btn("btn btn-l")}</div><p class="geo-s" data-geo-s aria-live="polite"></p></div></div>
+    return f'''<section class="hero"><div class="wrap"><h1 class="sr">Эвакуатор и манипулятор в Таразе</h1>{rig()}
+<p class="hero-l">Одна машина на две работы: везёт автомобиль на платформе и поднимает груз краном. Тараз, область и весь Казахстан.</p>
+<div class="hero-c">{tel("hero-ph")}<div class="hero-b">{wa("Написать в WhatsApp", "btn btn-w")}{geo_btn("btn btn-o")}</div><p class="geo-s" data-geo-s aria-live="polite"></p></div>
 </div></section>'''
 
+# Заявка одной фразой: выбираешь слова, сайт сразу говорит, как погрузим, и отправляет фразу в WhatsApp
+WHAT = [("Автомобиль", [("легковой автомобиль", "auto"), ("внедорожник", "auto"), ("микроавтобус", "auto"), ("грузовик", "auto"), ("мотоцикл", "auto"), ("спецтехника", "auto")]),
+        ("Груз", [("стройматериалы", "gruz"), ("бытовка", "gruz"), ("контейнер", "gruz"), ("станок", "gruz"), ("другой груз", "gruz")])]
+ST_A = [("не заводится", "Затянем на платформу лебёдкой."), ("на ходу", "Заедет на платформу своим ходом, закрепим ремнями за колёса."), ("после ДТП", "Погрузим лебёдкой, а если колёса не крутятся, поднимем краном."),
+        ("колёса не крутятся", "Поднимем краном и поставим на платформу."), ("в кювете", "Вытянем стрелой и поставим на платформу.")]
+ST_G = [("вес до тонны", "Поднимем краном, закрепим и поставим на место."), ("вес 1–3 тонны", "Поднимем краном. Сверим вылет стрелы до выезда."), ("вес больше трёх тонн", "Сверим вес и вылет стрелы и сразу скажем, справимся ли."), ("вес не знаю", "Пришлите фото и размеры, прикинем вес сами.")]
+WHERE = ["в Таразе", "в Жамбылской области", "на трассе", "в другом городе"]
+TO_A = ["в автосервис", "домой", "на стоянку", "в другой город"]; TO_G = ["на участок", "на стройку", "на склад", "в другой город"]
+def phrase(what="легковой автомобиль", state=None, where="в Таразе"):
+    g = next(k for _, L in WHAT for n, k in L if n == what); st = ST_A if g == "auto" else ST_G; to = TO_A if g == "auto" else TO_G; state = state or st[0][0]
+    o = lambda L, cur: "".join(f'<option{" selected" if x == cur else ""}>{x}</option>' for x in L)
+    w = "".join(f'<optgroup label="{t}">' + "".join(f'<option data-g="{k}"{" selected" if n == what else ""}>{n}</option>' for n, k in L) + "</optgroup>" for t, L in WHAT)
+    msg = f"Здравствуйте! У меня {what}, {state}. Нахожусь {where}. Отвезти {to[0]}."
+    data = E(json.dumps({"auto": [ST_A, TO_A], "gruz": [ST_G, TO_G]}, ensure_ascii=False))
+    return f'''<div class="phr" data-phr="{data}"><p class="phr-t">У меня <select data-f="what" aria-label="Что везём">{w}</select>, <select data-f="state" aria-label="Состояние или вес">{o([x[0] for x in st], state)}</select>. Нахожусь <select data-f="where" aria-label="Где вы">{o(WHERE, where)}</select>. Отвезти <select data-f="to" aria-label="Куда">{o(to, to[0])}</select>.</p>
+<div class="phr-b"><p aria-live="polite" data-ans>{dict(st)[state]}</p><a class="btn btn-r" data-go href="{WA_URL(msg)}" target="_blank" rel="noopener" data-ev="wa">{ic("wa")}<span>Отправить эту фразу</span></a></div></div>'''
+def call(what="легковой автомобиль", state=None, where="в Таразе", title="Расскажите одной фразой"):
+    return sec(title, phrase(what, state, where), "Выберите слова: сразу увидите, как погрузим. Фраза уйдёт нам в WhatsApp.", "sec-phr")
+
+def split():
+    L = lambda hub, items: "".join(f'<li><a href="{URL_OF(hub, s)}">{NB(s["short"])}</a><p>{s["text"]}</p></li>' for s in items)
+    return f'''<section class="spl"><div class="spl-a"><h2><a href="/evakuator/">На&nbsp;платформе</a></h2><ul>{L("evakuator", EVAK)}</ul></div>
+<div class="spl-b"><h2><a href="/manipulyator/">На&nbsp;крюке</a></h2><ul>{L("manipulyator", MANIP)}</ul>
+<div class="spl-2"><h3>Когда нужны обе работы</h3><p>Машина без колеса, автомобиль в кювете, поддон без погрузчика. Обычный эвакуатор зовёт второй кран, а у нас он на той же платформе. <a href="/2v1/">Как это работает</a></p></div></div></section>'''
+def lines(items, hub, skip=None):
+    return '<ul class="ln">' + "".join(f'<li><a href="{URL_OF(hub, s)}">{NB(s["short"])}</a><p>{s["text"]}</p></li>' for s in items if s["slug"] != skip) + "</ul>"
+def links(li): return '<ul class="ln">' + "".join(f'<li><a href="{u}">{NB(t)}</a><p>{d}</p></li>' for u, t, d in li) + "</ul>"
 def two(link=True):
-    li = "".join(f"<li><b>{NB(t)}</b><p>{d}</p></li>" for t, d in TWO)
-    pics = f'<div class="tw-p"><figure>{shot("evak", "(min-width: 768px) 46vw, 92vw")}<figcaption>Едет как эвакуатор</figcaption></figure><figure>{shot("manip", "(min-width: 768px) 46vw, 92vw")}<figcaption>Работает как манипулятор</figcaption></figure></div>'
-    return sec("Почему 2 в 1 удобнее", pics + f'<ul class="tw">{li}</ul>', "Одна машина с платформой и краном. Там, где обычный эвакуатор вызывает второй кран, мы справляемся сами.", "sec-l", ("Подробнее о машине", "/2v1/") if link else None)
+    return sec("Зачем кран на эвакуаторе", '<ul class="pt">' + "".join(f"<li><b>{NB(t)}</b><p>{d}</p></li>" for t, d in TWO) + "</ul>", "", "sec-k", ("Подробнее о машине", "/2v1/") if link else None)
 
-def steps(L=STEPS): return '<ol class="stp">' + "".join(f"<li><b>{t}</b><p>{d}</p></li>" for t, d in L) + "</ol>"
-MP = {"karaganda": "", "astana": "", "pavlodar": "", "ust-kamenogorsk": "mb", "balkhash": "", "almaty": "", "zhezkazgan": "ml", "shymkent": "mb", "kokshetau": "", "petropavlovsk": "", "kostanay": "ml", "aktobe": "mt", "uralsk": "mt", "atyrau": "ml", "aktau": "ml", "kyzylorda": "ml", "turkestan": "ml", "taldykorgan": "", "semey": "mt"}
-def routes(exclude=None, cls=""):
-    return f'<ul class="rt{cls}">' + "".join(f'<li><a href="/mezhgorod/taraz-{r[0]}/">{r[1]}{ic("arrow")}</a></li>' for r in ROUTES if r[0] != exclude) + "</ul>"
-def karta():
-    p = KARTA["pos"]
-    a = "".join(f'<a class="{MP[r[0]]}" href="/mezhgorod/taraz-{r[0]}/" style="--x:{p[r[0]][0]}%;--y:{p[r[0]][1]}%">{r[1]}</a>' for r in ROUTES)
-    im = img3("karta", SCENE["karta"], "Карта Казахстана с дорогами из Тараза во все крупные города", "(min-width: 1800px) 1700px, 94vw", (2000, round(2000 / KARTA["asp"])))
-    return f'<div class="mp" style="--asp:{KARTA["asp"]}">{im}<b style="--x:{p["taraz"][0]}%;--y:{p["taraz"][1]}%">Тараз</b>{a}</div>' + routes(None, " rt-m")
-MEZH_SUB = "Перевозим автомобили и грузы из Тараза и обратно. На карте крупные города, в остальные тоже поедем."
-def mezh(link=True): return sec("Межгород по всему Казахстану", karta(), MEZH_SUB, "sec-b", ("Подробнее о межгороде", "/mezhgorod/") if link else None)
+# Расстояния: длина линии равна дороге от Тараза
+def dist(only=None, skip=None):
+    T = [(f'/rajony/{t["slug"]}/', t["name"], KM[t["slug"]], "o") for t in TOWNS]; C = [(f"/mezhgorod/taraz-{r[0]}/", r[1], KM[r[0]], "") for r in ROUTES]
+    L = sorted((T if only != "c" else []) + (C if only != "t" else []), key=lambda x: x[2]); mx = max(x[2] for x in L); n = f"{{:,}}".format
+    return '<ol class="km">' + "".join(f'<li class="{c}" style="--k:{k / mx:.4f}"><a href="{u}"><i></i><b>{t}</b><span>{n(k).replace(",", chr(160))} км</span></a></li>' for u, t, k, c in L if u != skip) + "</ol>"
+KM_SUB = "Чем длиннее линия, тем дальше ехать. Расстояния по дорогам, примерно. Возим в обе стороны."
+def mezh(): return sec("Сколько ехать от Тараза", dist(), KM_SUB, "sec-km")
 
+def qa(faq): return '<div class="qa">' + "".join(f"<div><h3>{q}</h3><p>{a}</p></div>" for q, a in faq) + "</div>"
+def pts(items): return '<ul class="big-l">' + "".join(f"<li>{NB(x)}</li>" for x in items) + "</ul>"
+def flow(L): return '<ol class="fw">' + "".join(f"<li><b>{t}.</b> {d}</li>" for t, d in L) + "</ol>"
 def areas():
     t = ", ".join(f'<a href="/rajony/{x["slug"]}/">{x["name"]}</a>' for x in TOWNS)
-    return f'<div class="ar"><div><h3>Микрорайоны и массивы Тараза</h3><p>{", ".join(AREAS)} и весь город</p></div><div><h3>Жамбылская область</h3><p>{t}, {", ".join(VILLAGES)}</p></div></div>'
-def call_info(L=CALL_INFO): return '<dl class="ci">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in L) + "</dl>"
-def faq_html(faq): return '<div class="faq">' + "".join(f'<details{" open" if i == 0 else ""}><summary>{q}{ic("chev")}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(faq)) + "</div>"
-def ck(items): return '<ul class="ck">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
-def band(title="Нужна машина?", sub="Скажите, где вы и что везём. Назовём цену до выезда."):
-    return f'''<section class="band"><div class="wrap"><h2>{title}</h2><p>{sub}</p>{tel("big")}<div class="hb-w">{wa()}{geo_btn("btn btn-l")}</div><p class="geo-s" data-geo-s aria-live="polite"></p></div></section>'''
+    return f'<p class="ar">Тараз: {", ".join(AREAS)} и весь город.</p><p class="ar">Область: {t}, {", ".join(VILLAGES)} и трассы между ними.</p>'
 def ph(h1, lead, k=None):
-    pic = f'<div class="ph-pic">{shot(k, "(min-width: 1141px) 50vw, 94vw", "", True)}</div>' if k else ""
-    return f'''<section class="ph{" ph-i" if k else ""}"><div class="wrap ph-in"><div class="ph-t"><!--CRUMBS--><h1>{NB(h1)}</h1><p class="lead">{lead}</p>{cta()}</div>{pic}</div></section>'''
+    """Шапка внутренней страницы. evak: красное поле срезано по наклону платформы, manip: заголовок висит на крюке."""
+    hk = f'<svg class="ph-hk" viewBox="0 0 900 110" aria-hidden="true" focusable="false"><path d="M450-400V18" stroke="#fff" stroke-width="6" fill="none"/>{hook(450, 23, .85)}<path d="M453 51 8 106M453 51l439 55" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>' if k == "manip" else ""
+    return f'''<section class="ph {"ph-m" if k == "manip" else "ph-e"}"><div class="wrap"><!--CRUMBS-->{hk}<h1>{NB(h1)}</h1><div class="ph-b"><p class="lead">{lead}</p><div class="cta">{tel()}{wa()}</div></div></div></section>'''
+def band(*a): return ""
 
 # ---------- страницы ----------
+KIND = {"legkovye": ("легковой автомобиль", None), "vnedorozhniki": ("внедорожник", None), "posle-dtp": ("легковой автомобиль", "после ДТП"), "polomka-na-doroge": ("легковой автомобиль", "не заводится"), "gruzovoy": ("микроавтобус", None), "spectehnika": ("спецтехника", None),
+        "strojmaterialy": ("стройматериалы", None), "bytovki-i-kontejnery": ("бытовка", None), "oborudovanie": ("станок", None), "pogruzka": ("другой груз", None)}
 def build_home():
     body = f"""{hero()}
-{sec("Эвакуатор", rows(EVAK, "evakuator"), "Автомобиль едет на платформе, а не на тросе.", "", ("Всё об эвакуаторе", "/evakuator/"))}
-{two()}
-{sec("Манипулятор", rows(MANIP, "manipulyator"), "Кран поднимет, платформа довезёт.", "", ("Всё о манипуляторе", "/manipulyator/"))}
+{call()}
+{split()}
 {mezh()}
-{sec("Как вызвать", steps(), "", "")}
-{sec("Что сказать при звонке", call_info(), "Так быстрее найдём вас и назовём цену.", "sp sec-w")}
-{sec("Где работаем", areas(), "", "sec-l", ("Районы и область", "/rajony/"))}
-{sec("Вопросы", faq_html(FAQ[:6]), "", "sp", ("Все вопросы", "/voprosy/"))}
-{band()}"""
+{sec("Спрашивают чаще всего", qa(FAQ[:6]), "", "sec-g", ("Все вопросы", "/voprosy/"))}"""
     write("/", page("/", f"Эвакуатор в Таразе и манипулятор 2 в 1, межгород — {BRAND}", f"Эвакуатор и манипулятор в Таразе в одной машине. Перевозим автомобили на платформе, поднимаем грузы краном. По области и всему Казахстану. Тел. {PHONE_LOCAL}.", body, "/", [ld_faq(FAQ[:6])], og_title="Эвакуатор и манипулятор в Таразе"))
 
 def build_hubs():
     for hub, items, h1, lead, k, title, desc, st, other, oh, on in (
         ("evakuator", EVAK, "Эвакуатор в Таразе", "Перевозим легковые автомобили, внедорожники, микроавтобусы и технику на платформе. По городу, области и всему Казахстану.", "evak",
-         f"Эвакуатор в Таразе: вызов по городу, области и межгород — {BRAND}", f"Услуги эвакуатора в Таразе: легковые, внедорожники, после ДТП, поломка на трассе. Цена до выезда. Тел. {PHONE_LOCAL}.", "Эвакуатор", MANIP, "manipulyator", "Манипулятор"),
+         f"Эвакуатор в Таразе: вызов по городу, области и межгород — {BRAND}", f"Услуги эвакуатора в Таразе: легковые, внедорожники, после ДТП, поломка на трассе. Цена до выезда. Тел. {PHONE_LOCAL}.", "Эвакуатор", MANIP, "manipulyator", "Та же машина поднимает груз"),
         ("manipulyator", MANIP, "Манипулятор в Таразе", "Поднимаем, везём и ставим на место: стройматериалы, бытовки, станки и оборудование. Погрузчик и грузчики не нужны.", "manip",
-         f"Услуги манипулятора в Таразе: погрузка и доставка — {BRAND}", f"Манипулятор в Таразе: стройматериалы, бытовки, оборудование, погрузка и разгрузка краном. По области и межгород. Тел. {PHONE_LOCAL}.", "Манипулятор", EVAK, "evakuator", "Эвакуатор")):
-        url = f"/{hub}/"; HOW, ST, CI, CS, FQ = ("Как вызвать", STEPS, CALL_INFO, "Так быстрее найдём вас и назовём цену.", FAQ) if hub == "evakuator" else ("Как заказать", STEPS_M, CALL_INFO_M, "Так сразу подберём машину и назовём цену.", FAQ_M)
-        body = f"""{ph(h1, lead, k)}{sec("Что перевозим" if hub == "evakuator" else "Что делаем", rows(items, hub))}{sec(HOW, steps(ST), "", "sec-l")}{sec("Что сказать при звонке", call_info(CI), CS, "sp")}{two()}{sec("Вопросы", faq_html(FQ), "", "sp")}{sec(on, rows(other, oh), "Та же машина, вторая работа.", "sec-w")}{band()}"""
+         f"Услуги манипулятора в Таразе: погрузка и доставка — {BRAND}", f"Манипулятор в Таразе: стройматериалы, бытовки, оборудование, погрузка и разгрузка краном. По области и межгород. Тел. {PHONE_LOCAL}.", "Манипулятор", EVAK, "evakuator", "Та же машина везёт автомобиль")):
+        url = f"/{hub}/"; ev = hub == "evakuator"; FQ = FAQ if ev else FAQ_M
+        body = f"""{ph(h1, lead, k)}{sec("Что перевозим" if ev else "Что поднимаем", lines(items, hub))}{call("легковой автомобиль" if ev else "стройматериалы")}{two()}{sec("Спрашивают чаще всего", qa(FQ), "", "sec-g")}{sec(on, lines(other, oh))}"""
         write(url, page(url, title, desc, body, url, [ld_svc(h1, lead, url, st), ld_faq(FQ)], crumbs=[(url, st)], og_title=h1))
     for hub, s in ALL_SVC:
-        HOW, ST, CI, CS, FQ = ("Как вызвать", STEPS, CALL_INFO, "Так быстрее найдём вас и назовём цену.", FAQ) if hub == "evakuator" else ("Как заказать", STEPS_M, CALL_INFO_M, "Так сразу подберём машину и назовём цену.", FAQ_M)
-        url = URL_OF(hub, s); k = "evak" if hub == "evakuator" else "manip"; items = EVAK if hub == "evakuator" else MANIP; st = "Эвакуатор" if hub == "evakuator" else "Манипулятор"
-        fq = s["faq"] + [q for q in FQ[1:5] if q[0] not in [x[0] for x in s["faq"]]][:3]
-        body = f"""{ph(s["name"], s["text"], k)}{sec("Что делаем", ck(s["points"]), "", "sp")}{sec(HOW, steps(ST), "", "sec-l")}{sec("Что сказать при звонке", call_info(CI), CS, "sp")}{sec("Вопросы", faq_html(fq), "", "sp sec-w")}{sec("Другие услуги", rows(items, hub, s["slug"]), "", "sec-l")}{band()}"""
+        ev = hub == "evakuator"; FQ, ST, items, st = (FAQ, STEPS, EVAK, "Эвакуатор") if ev else (FAQ_M, STEPS_M, MANIP, "Манипулятор")
+        url = URL_OF(hub, s); fq = s["faq"] + [q for q in FQ[1:5] if q[0] not in [x[0] for x in s["faq"]]][:3]
+        body = f"""{ph(s["name"], s["text"], "evak" if ev else "manip")}{sec("Что делаем", pts(s["points"]))}{call(*KIND[s["slug"]])}{sec("Как это проходит", flow(ST), "", "sec-k")}{sec("Спрашивают чаще всего", qa(fq), "", "sec-g")}{sec("Ещё возим" if ev else "Ещё поднимаем", lines(items, hub, s["slug"]))}"""
         write(url, page(url, f'{s["name"]} — {BRAND}', f'{s["text"]} Тел. {PHONE_LOCAL}.', body, f"/{hub}/", [ld_svc(s["name"], s["text"], url, st), ld_faq(fq)], crumbs=[(f"/{hub}/", st), (url, s["short"])], og_title=s["short"]))
 
 def build_two():
     h1 = "Эвакуатор-манипулятор 2 в 1 в Таразе"; lead = "Грузовик с ровной платформой и краном. Везёт автомобиль, поднимает груз, достаёт машину из кювета."
     fq = FAQ[2:3] + FAQ[5:6] + [("Когда нужен именно эвакуатор-манипулятор?", "Когда автомобиль не катится, лежит в кювете или стоит вплотную к другим машинам. А ещё когда нужно привезти тяжёлый груз и сразу его снять."), ("Это дороже обычного эвакуатора?", "Цена зависит от задачи. Если машина на ходу и нужна только платформа, считаем как обычную эвакуацию. Если нужен кран, скажем об этом и назовём сумму до выезда.")] + FAQ[1:2]
-    body = f"""{ph(h1, lead, "manip")}{two(False)}{sec("Эвакуатор", rows(EVAK, "evakuator"))}{sec("Манипулятор", rows(MANIP, "manipulyator"), "", "sec-w")}{sec("Вопросы", faq_html(fq), "", "sp sec-l")}{band()}"""
+    body = f"""{ph(h1, lead, "manip")}{two(False)}{call("легковой автомобиль", "колёса не крутятся")}{split()}{sec("Спрашивают чаще всего", qa(fq), "", "sec-g")}"""
     write("/2v1/", page("/2v1/", f"Эвакуатор-манипулятор 2 в 1 в Таразе — {BRAND}", f"{lead} Тараз, Жамбылская область, межгород. Тел. {PHONE_LOCAL}.", body, "/2v1/", [ld_svc(h1, lead, "/2v1/", "Эвакуатор-манипулятор"), ld_faq(fq)], crumbs=[("/2v1/", "2 в 1")], og_title="Эвакуатор-манипулятор 2 в 1"))
 
 def build_mezhgorod():
     h1 = "Эвакуатор и манипулятор из Тараза по Казахстану"; lead = MEZH["text"] + " Дату, адреса и цену согласуем заранее."
     fq = [("Как рассчитать стоимость межгорода?", "Цена зависит от расстояния, автомобиля или веса груза и от того, есть ли попутный рейс. Назовите оба города, посчитаем до выезда."), ("Можно отправить машину без водителя?", "Да. Договоримся, кто передаст ключи и документы и кто встретит автомобиль на месте."), ("Везёте автомобиль, который не на ходу?", "Да, погрузим лебёдкой или краном.")] + FAQ[4:5]
-    body = f"""{ph(h1, lead, "evak")}{mezh(False)}{sec("Что возим", ck(["Автомобили на ходу и без хода, после покупки или аварии", "Мототехнику, мини-технику и прицепы", "Станки, оборудование и стройматериалы на поддонах", "Обратный рейс в Тараз из любого города"]), "", "sp")}{sec("Как заказать", steps(), "", "sec-l")}{sec("Вопросы", faq_html(fq), "", "sp")}{band("Нужно в другой город?")}"""
-    write("/mezhgorod/", page("/mezhgorod/", f"Межгород из Тараза: эвакуатор и манипулятор по Казахстану — {BRAND}", f"{lead} Алматы, Шымкент, Астана, Караганда и другие города. Тел. {PHONE_LOCAL}.", body, "/mezhgorod/", [ld_svc(h1, lead, "/mezhgorod/", "Перевозка автомобилей и грузов"), ld_faq(fq)], crumbs=[("/mezhgorod/", "Межгород")], og_title="Межгород по Казахстану"))
+    body = f"""{ph(h1, lead, "evak")}{sec("Сколько ехать от Тараза", dist("c"), KM_SUB, "sec-km")}{sec("Что возим", pts(["Автомобили на ходу и без хода, после покупки или аварии", "Мототехнику, мини-технику и прицепы", "Станки, оборудование и стройматериалы на поддонах", "Обратный рейс в Тараз из любого города"]), "", "sec-k")}{sec("Спрашивают чаще всего", qa(fq), "", "sec-g")}"""
+    write("/mezhgorod/", page("/mezhgorod/", f"Межгород из Тараза: эвакуатор и манипулятор по Казахстану", f"{MEZH['text']} Алматы, Шымкент, Астана, Караганда: расстояния и заказ. Тел. {PHONE_LOCAL}.", body, "/mezhgorod/", [ld_svc(h1, lead, "/mezhgorod/", "Перевозка автомобилей и грузов"), ld_faq(fq)], crumbs=[("/mezhgorod/", "Межгород")], og_title="Межгород по Казахстану"))
     for sl, n, to, fr, via in ROUTES:
-        url = f"/mezhgorod/taraz-{sl}/"; h1 = f"Эвакуатор Тараз — {n}"
-        lead = f"Перевозим автомобили и грузы из Тараза {to} и {fr} в Тараз. На платформе, с погрузкой краном."
-        fq = [(f"Сколько стоит эвакуатор из Тараза {to}?", "Зависит от автомобиля или веса груза, точных адресов и попутной загрузки. Назовём сумму до выезда."), (f"Забираете машины {fr} в Тараз?", "Да, в обратную сторону тоже возим. Дату согласуем при заказе.")] + ([("Каким путём едете?", f"Обычно через {via}. Точный маршрут зависит от погоды, дороги и попутных адресов.")] if via else []) + [("Машина не на ходу, возьмёте?", "Да, погрузим лебёдкой или краном и закрепим на платформе.")]
-        body = f"""{ph(h1, lead, "evak")}{sec("Что возим по маршруту", ck([f"Автомобили из Тараза {to}: на ходу, после ДТП и поломки", "Машины, купленные в другом городе, с доставкой к дому", "Стройматериалы, станки и оборудование с разгрузкой краном", "Мототехнику, прицепы и мини-технику"]), "", "sp")}{sec("Как заказать", steps(), "", "sec-l")}{sec("Вопросы", faq_html(fq), "", "sp")}{sec("Другие направления", routes(sl), "", "sec-w")}{band()}"""
-        write(url, page(url, f"{h1}: перевозка авто и грузов", f"{lead} Тел. {PHONE_LOCAL}.", body, "/mezhgorod/", [ld_svc(h1, lead, url, "Перевозка автомобилей и грузов"), ld_faq(fq)], crumbs=[("/mezhgorod/", "Межгород"), (url, f"Тараз — {n}")], og_title=h1))
+        url = f"/mezhgorod/taraz-{sl}/"; h1 = f"Эвакуатор Тараз — {n}"; km = f"{KM[sl]:,}".replace(",", " ")
+        lead = f"Перевозим автомобили и грузы из Тараза {to} и {fr} в Тараз. Около {km} км по дорогам, на платформе и с погрузкой краном."
+        fq = [(f"Сколько километров от Тараза до {fr[3:]}?", f"По дорогам около {km} км." + (f" Обычно едем через {via}. Точный маршрут зависит от погоды, дороги и попутных адресов." if via else " Точный маршрут зависит от адресов погрузки и выгрузки.")),
+              (f"Сколько стоит эвакуатор из Тараза {to}?", "Зависит от автомобиля или веса груза, точных адресов и попутной загрузки. Назовём сумму до выезда."), (f"Забираете машины {fr} в Тараз?", "Да, в обратную сторону тоже возим. Дату согласуем при заказе."), ("Машина не на ходу, возьмёте?", "Да, погрузим лебёдкой или краном и закрепим на платформе.")]
+        body = f"""{ph(h1, lead, "evak")}{sec("Что возим по маршруту", pts([f"Автомобили из Тараза {to}: на ходу, после ДТП и поломки", "Машины, купленные в другом городе, с доставкой к дому", "Стройматериалы, станки и оборудование с разгрузкой краном", "Мототехнику, прицепы и мини-технику"]))}{call()}{sec("Спрашивают чаще всего", qa(fq), "", "sec-g")}{sec("Другие города от Тараза", dist("c", url), KM_SUB, "sec-km")}"""
+        write(url, page(url, f"{h1}: перевозка авто и грузов", f"Перевозим автомобили и грузы из Тараза {to} и обратно, около {km} км. Платформа и кран. Тел. {PHONE_LOCAL}.", body, "/mezhgorod/", [ld_svc(h1, lead, url, "Перевозка автомобилей и грузов"), ld_faq(fq)], crumbs=[("/mezhgorod/", "Межгород"), (url, f"Тараз — {n}")], og_title=h1))
 
 def build_areas():
     h1 = "Эвакуатор по районам Тараза и области"; lead = "Приезжаем во все микрорайоны Тараза, в города, посёлки и на трассы Жамбылской области."
-    body = f"""{ph(h1, lead)}{sec("Где работаем", areas())}{sec("Города и посёлки", links([(f'/rajony/{t["slug"]}/', t["name"], t["text"]) for t in TOWNS]), "", "sec-l")}{sec("Что сказать при звонке", call_info(), "", "sp")}{band()}"""
-    write("/rajony/", page("/rajony/", f"Эвакуатор и манипулятор: районы Тараза, Жамбылская область — {BRAND}", f"{lead} {', '.join(SUBURBS)}. Тел. {PHONE_LOCAL}.", body, "/rajony/", crumbs=[("/rajony/", "Районы")], og_title="Районы Тараза и область"))
+    body = f"""{ph(h1, lead)}{sec("Куда приезжаем", areas())}{sec("Сколько ехать по области", dist("t"), "Расстояния от Тараза по дорогам, примерно.", "sec-km")}{sec("Города и посёлки", links([(f'/rajony/{t["slug"]}/', t["name"], t["text"]) for t in TOWNS]), "", "sec-g")}{call("легковой автомобиль", None, "в Жамбылской области")}"""
+    write("/rajony/", page("/rajony/", f"Эвакуатор и манипулятор: районы Тараза и область — {BRAND}", f"{lead} {', '.join(SUBURBS)}. Тел. {PHONE_LOCAL}.", body, "/rajony/", crumbs=[("/rajony/", "Районы")], og_title="Районы Тараза и область"))
     for t in TOWNS:
         url = f'/rajony/{t["slug"]}/'; h1 = f'Эвакуатор и манипулятор {t["in"]}'
-        fq = [(f'Приедете {t["to"]} из Тараза?', "Да. Назовите адрес или километр трассы, скажем стоимость и время до выезда."), ("Куда можно отвезти машину?", "В Тараз, в местный автосервис, домой или в другой город Казахстана. Адрес выбираете вы.")] + FAQ[1:3]
+        fq = [(f'Приедете {t["to"]} из Тараза?', f"Да, это около {KM[t['slug']]} км по дороге. Назовите адрес или километр трассы, скажем стоимость и время до выезда."), ("Куда можно отвезти машину?", "В Тараз, в местный автосервис, домой или в другой город Казахстана. Адрес выбираете вы.")] + FAQ[1:3]
         rest = [(f'/rajony/{o["slug"]}/', o["name"], o["text"]) for o in TOWNS if o is not t]
-        body = f"""{ph(h1, t["text"], "evak")}{sec("Эвакуатор", rows(EVAK, "evakuator"))}{sec("Манипулятор", rows(MANIP, "manipulyator"), "", "sec-l")}{sec("Вопросы", faq_html(fq), "", "sp")}{sec("Рядом", links(rest), "", "sec-w")}{band()}"""
+        body = f"""{ph(h1, t["text"], "evak")}{call("легковой автомобиль", None, "в Жамбылской области")}{split()}{sec("Спрашивают чаще всего", qa(fq), "", "sec-g")}{sec("Рядом", links(rest))}"""
         write(url, page(url, f"{h1} — {BRAND}", f'{t["text"]} Тел. {PHONE_LOCAL}.', body, "/rajony/", [ld_svc(h1, t["text"], url, "Эвакуатор и манипулятор", t["name"]), ld_faq(fq)], crumbs=[("/rajony/", "Районы"), (url, t["name"])], og_title=h1))
 
 def build_guides():
     lead = "Коротко о том, что делать на дороге и как подготовить груз."
     L = lambda skip=None: links([(f'/sovety/{a["slug"]}/', a["title"], a["desc"]) for a in GUIDES if a is not skip])
-    write("/sovety/", page("/sovety/", f"Советы водителям: ДТП, буксировка, манипулятор — {BRAND}", "Что делать после ДТП, можно ли буксировать автомат, как подготовить груз и площадку для манипулятора.", f'{ph("Советы водителям", lead)}{sec("Статьи", L())}{band()}', "/sovety/", crumbs=[("/sovety/", "Советы")], og_title="Советы водителям"))
+    write("/sovety/", page("/sovety/", f"Советы водителям: ДТП, буксировка, манипулятор — {BRAND}", "Что делать после ДТП, можно ли буксировать автомат, как подготовить груз и площадку для манипулятора.", f'{ph("Советы водителям", lead)}{sec("Статьи", L())}{call()}', "/sovety/", crumbs=[("/sovety/", "Советы")], og_title="Советы водителям"))
     for a in GUIDES:
         url = f'/sovety/{a["slug"]}/'; txt = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{x}</p>" for x in ps) for h, ps in a["body"])
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"], "inLanguage": "ru", "datePublished": "2026-12-28", "dateModified": TODAY, "mainEntityOfPage": SITE + url, "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "image": SITE + "/assets/img/og/home.jpg"}
-        body = f'''{ph(a["title"], a["desc"])}<section class="sec"><div class="wrap"><div class="prose">{txt}</div></div></section>{sec("Вопросы", faq_html(a["faq"]), "", "sp sec-l")}{sec("Читайте также", L(a))}{band()}'''
+        g = "manipulyator" in a["slug"]
+        body = f'''{ph(a["title"], a["desc"], "manip" if g else None)}<section class="sec"><div class="wrap"><div class="prose">{txt}</div></div></section>{sec("Спрашивают чаще всего", qa(a["faq"]), "", "sec-g")}{call("стройматериалы" if g else "легковой автомобиль", None if g else "после ДТП" if "dtp" in a["slug"] else None)}{sec("Читайте также", L(a))}'''
         write(url, page(url, f'{a["title"]} — {BRAND}', a["desc"], body, "/sovety/", [ld, ld_faq(a["faq"])], crumbs=[("/sovety/", "Советы"), (url, a["short"])], og_title=a["title"]))
 
 def build_misc():
-    allq = FAQ + CARS_EXTRA
-    body = f"""{ph("Вопросы и ответы", "Вызов, цена, межгород, кран и работа с компаниями.")}{sec("Частые вопросы", faq_html(allq), "", "sp")}{sec("Что сказать при звонке", call_info(), "", "sp sec-w")}{band()}"""
-    write("/voprosy/", page("/voprosy/", f"Вопросы об эвакуаторе и манипуляторе в Таразе — {BRAND}", "Как вызвать эвакуатор в Таразе, от чего зависит цена, какие грузы поднимает кран, как работаем по трассе и на межгороде. Ответы и телефон.", body, "/voprosy/", [ld_faq(allq)], crumbs=[("/voprosy/", "Вопросы")], og_title="Вопросы и ответы"))
+    allq = FAQ + CARS_EXTRA; mq = [q for q in FAQ_M if q[0] not in [x[0] for x in allq]] + [q for s in MANIP for q in s["faq"][:1] if q[0] not in [x[0] for x in FAQ_M]]
+    body = f"""{ph("Вопросы и ответы", "Вызов, цена, межгород, кран и работа с компаниями.")}{sec("Об эвакуаторе", qa(allq), "", "sec-g")}{sec("О манипуляторе", qa(mq))}{call()}"""
+    write("/voprosy/", page("/voprosy/", f"Вопросы об эвакуаторе и манипуляторе в Таразе — {BRAND}", "Как вызвать эвакуатор в Таразе, от чего зависит цена, какие грузы поднимает кран, как работаем по трассе и на межгороде. Ответы и телефон.", body, "/voprosy/", [ld_faq(allq + mq)], crumbs=[("/voprosy/", "Вопросы")], og_title="Вопросы и ответы"))
     ct = f"""<dl class="ci ci-c"><div><dt>Телефон</dt><dd><a href="tel:{TEL}" data-ev="call">{PHONE_LOCAL}</a></dd></div>
 <div><dt>WhatsApp</dt><dd><a href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa">{PHONE_LOCAL}</a></dd></div>
 {f'<div><dt>Режим работы</dt><dd>{HOURS}</dd></div>' if HOURS else ""}<div><dt>Где работаем</dt><dd>{CITY}, Жамбылская область и весь Казахстан</dd></div></dl>"""
-    body = f"""{ph("Контакты", "Звоните или пишите в WhatsApp. Геолокация и фото помогут приехать быстрее.")}{sec("Связь", ct, "", "sp")}{sec("Что сказать при звонке", call_info(), "", "sp sec-l")}{band()}"""
+    body = f"""{ph("Контакты", "Звоните или пишите в WhatsApp. Геолокация и фото помогут приехать быстрее.")}{sec("Связь", ct)}{call()}"""
     write("/kontakty/", page("/kontakty/", f"Контакты {BRAND}: {PHONE_LOCAL}, Тараз", f"{BRAND}: телефон и WhatsApp {PHONE_LOCAL}. Эвакуатор и манипулятор в Таразе и по Казахстану.", body, "/kontakty/", crumbs=[("/kontakty/", "Контакты")], og_title="Контакты"))
     S = [("Какие данные мы получаем", "Сайт не собирает персональные данные через формы. Геолокацию берём только по вашему нажатию и сразу вставляем в сообщение WhatsApp, на сервер она не отправляется. Если вы звоните или пишете в WhatsApp, мы видим номер телефона и ваши сообщения."),
          ("Зачем", "Чтобы связаться с вами, уточнить детали и выполнить заказ."),
          ("Аналитика", "Сайт может использовать сервисы веб-аналитики, которые собирают обезличенные данные о посещениях и нажатиях."),
          ("Передача третьим лицам", "Мы не передаём ваши данные третьим лицам, кроме случаев, предусмотренных законодательством Республики Казахстан."),
          ("Обращения", f"По вопросам обработки данных звоните или пишите: {PHONE_LOCAL}.")]
-    body = f"""<section class="ph ph-s"><div class="wrap ph-in"><div class="ph-t"><!--CRUMBS--><h1>Политика конфиденциальности</h1><p class="lead">Как сайт {DOMAIN} обрабатывает данные посетителей.</p></div></div></section>
+    body = f"""<section class="ph ph-e"><div class="wrap"><!--CRUMBS--><h1 class="h1-s">Политика конфиденциальности</h1><p class="lead">Как сайт {DOMAIN} обрабатывает данные посетителей.</p></div></section>
 <section class="sec"><div class="wrap prose">{"".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in S)}</div></section>"""
     write("/politika/", page("/politika/", f"Политика конфиденциальности — {BRAND}", f"Политика обработки данных посетителей сайта {DOMAIN}.", body, crumbs=[("/politika/", "Политика конфиденциальности")], og_title="Политика конфиденциальности"))
     inst = [("Android", "Нажмите «Установить приложение» и подтвердите. Если кнопка не сработала, откройте меню Chrome и выберите «Установить приложение» или «Добавить на главный экран»."),
             ("iPhone", "Откройте сайт в Safari, нажмите «Поделиться» внизу экрана, выберите «На экран Домой» и «Добавить»."),
             ("Компьютер", "В Chrome или Edge нажмите значок установки справа в адресной строке или выберите в меню «Установить».")]
-    body = f"""<section class="ph"><div class="wrap ph-in"><div class="ph-t"><!--CRUMBS--><h1>Приложение «{BRAND}»</h1><p class="lead">Иконка на экране телефона: звонок диспетчеру, WhatsApp и геолокация в одно касание. Бесплатно, прямо с сайта, без Play Market и App Store.</p>
-<p class="inst"><button class="btn btn-b" type="button" data-install><span>Установить приложение</span>{ic("arrow")}</button></p></div></div></section>
-{sec("Как установить", '<dl class="ci">' + "".join(f'<div class="ins"><dt>{a}</dt><dd>{d}</dd></div>' for a, d in inst) + "</dl>", "", "sp")}
-{sec("Что внутри", ck(["Звонок диспетчеру в одно касание", "Геолокация в WhatsApp, чтобы вас быстрее нашли", "WhatsApp для фото машины или груза", "Онлайн-диспетчер с ответами на вопросы", "Открывается с главной, просмотренные страницы доступны без интернета"]), "", "sp sec-l")}{band()}"""
+    body = f"""<section class="ph ph-e"><div class="wrap"><!--CRUMBS--><h1>Приложение «{BRAND}»</h1><p class="lead">Иконка на экране телефона: звонок диспетчеру, WhatsApp и геолокация в одно касание. Бесплатно, прямо с сайта, без Play Market и App Store.</p>
+<p class="inst"><button class="btn btn-k" type="button" data-install><span>Установить приложение</span>{ic("arrow")}</button></p></div></section>
+{sec("Как установить", '<dl class="ci">' + "".join(f'<div class="ins"><dt>{a}</dt><dd>{d}</dd></div>' for a, d in inst) + "</dl>", "", "")}
+{sec("Что внутри", pts(["Звонок диспетчеру в одно касание", "Геолокация в WhatsApp, чтобы вас быстрее нашли", "WhatsApp для фото машины или груза", "Онлайн-диспетчер с ответами на вопросы", "Открывается с главной, просмотренные страницы доступны без интернета"]), "", "sec-k")}"""
     write("/prilozhenie/", page("/prilozhenie/", f"Приложение «{BRAND}» — эвакуатор и манипулятор {CITY_IN}", "Установите приложение на телефон: звонок, WhatsApp и геолокация в одно касание. Бесплатно, прямо с сайта.", body, crumbs=[("/prilozhenie/", "Приложение")], og_title="Приложение"))
-    body = f"""<section class="ph ph-s"><div class="wrap ph-in"><div class="ph-t"><h1>Нет подключения к интернету</h1><p class="lead">Проверьте связь и обновите страницу. Позвонить можно и без интернета.</p>{cta()}</div></div></section>"""
+    body = f"""<section class="ph ph-e"><div class="wrap"><h1>Нет подключения к интернету</h1><p class="lead">Проверьте связь и обновите страницу. Позвонить можно и без интернета.</p>{cta()}</div></section>"""
     write("/offline/", page("/offline/", f"Нет связи — {BRAND}", "Нет подключения к интернету.", body, og="home").replace('content="index,follow,max-image-preview:large"', 'content="noindex"'))
-    body = f"""<section class="ph ph-s"><div class="wrap ph-in"><div class="ph-t"><h1>Страница не найдена</h1><p class="lead">Возможно, она переехала. Выберите услугу ниже или позвоните.</p>{cta()}</div></div></section>{sec("Услуги", rows(EVAK, "evakuator"))}"""
+    body = f"""<section class="ph ph-e"><div class="wrap"><h1>Страница не найдена</h1><p class="lead">Возможно, она переехала. Выберите услугу ниже или позвоните.</p>{cta()}</div></section>{split()}"""
     write("/404/", page("/404/", f"Страница не найдена — {BRAND}", "Страница не найдена.", body, og="home").replace('content="index,follow,max-image-preview:large"', 'content="noindex"'))
 
 SW_JS = """const C = "dr-__VER__";
@@ -325,7 +337,7 @@ def build_meta():
     ll += ["", "## Как вызвать"] + [f"- {t}: {d}" for t, d in STEPS] + ["", "## Советы"] + [f"- [{a['title']}]({SITE}/sovety/{a['slug']}/): {a['desc']}" for a in GUIDES] + ["", "## Частые вопросы"] + [f"- {q} {a}" for q, a in FAQ + CARS_EXTRA]
     (DIST / "llms.txt").write_text("\n".join(ll) + "\n", encoding="utf-8")
     (DIST / "site.webmanifest").write_text(json.dumps({"id": "/", "name": f"{BRAND}, Тараз", "short_name": "Даур", "lang": "ru", "description": "Эвакуатор и манипулятор в Таразе: звонок, WhatsApp и геолокация в одно касание.",
-        "start_url": "/?source=app", "scope": "/", "display": "standalone", "orientation": "portrait", "background_color": "#f1f3f9", "theme_color": "#f1f3f9", "categories": ["business", "utilities"],
+        "start_url": "/?source=app", "scope": "/", "display": "standalone", "orientation": "portrait", "background_color": "#d8180e", "theme_color": "#d8180e", "categories": ["business", "utilities"],
         "icons": [{"src": f"/icon-192.png?v={VER}", "sizes": "192x192", "type": "image/png", "purpose": "any"}, {"src": f"/icon-512.png?v={VER}", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": f"/icon-maskable-512.png?v={VER}", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
         "shortcuts": [{"name": "Отправить геолокацию", "short_name": "Геолокация", "url": "/?do=geo"}, {"name": "Эвакуатор", "url": "/evakuator/"}, {"name": "Манипулятор", "url": "/manipulyator/"}, {"name": "Онлайн-диспетчер", "short_name": "Диспетчер", "url": "/?chat=1"}]}, ensure_ascii=False), encoding="utf-8")
     (DIST / "sw.js").write_text(SW_JS.replace("__VER__", VER), encoding="utf-8")

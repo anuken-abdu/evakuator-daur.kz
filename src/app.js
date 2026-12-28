@@ -11,7 +11,7 @@
   function setNav(o) { body.classList.toggle("nav-open", o); if (burger) burger.setAttribute("aria-expanded", o ? "true" : "false"); }
   if (burger) burger.addEventListener("click", function () { setNav(!body.classList.contains("nav-open")); });
   $$(".nav a").forEach(function (a) { a.addEventListener("click", function () { setNav(false); }); });
-  window.addEventListener("resize", function () { if (window.innerWidth > 1140) setNav(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 1120) setNav(false); });
 
   /* ---------- конверсии ---------- */
   var ADS = CFG.ads || [], last = {};
@@ -219,19 +219,28 @@
 /* ---------- первый экран: эвакуатор или манипулятор ---------- */
 (function () {
   var CFG = window.DR || {}, all = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
-  var md = all(".md [data-k]"), send = document.querySelector("[data-send]");
-  md.forEach(function (m) {
-    m.addEventListener("click", function () {
-      var k = m.getAttribute("data-k");
-      md.forEach(function (q) { q.setAttribute("aria-pressed", q === m ? "true" : "false"); });
-      all(".hs-c").forEach(function (i) { i.classList.toggle("on", i.getAttribute("data-c") === k); });
-      all(".md-t [data-p]").forEach(function (t) { t.hidden = t.getAttribute("data-p") !== k; });
-      if (send) send.href = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent("Здравствуйте! Нужен " + m.getAttribute("data-wa") + ".");
-    });
+  /* заявка одной фразой: слова меняют ответ «как погрузим» и текст для WhatsApp */
+  all("[data-phr]").forEach(function (box) {
+    var D = JSON.parse(box.getAttribute("data-phr")), f = {}, ans = box.querySelector("[data-ans]"), go = box.querySelector("[data-go]"), kind = "";
+    all("select").forEach(function (x) { if (box.contains(x)) f[x.getAttribute("data-f")] = x; });
+    var ruler = document.createElement("span"); ruler.style.cssText = "position:absolute;visibility:hidden;white-space:pre;left:0;top:0"; f.what.parentNode.appendChild(ruler);
+    var grow = !(window.CSS && CSS.supports && CSS.supports("field-sizing", "content"));
+    function fit(x) { if (!grow) return; ruler.textContent = x.value; x.style.width = Math.ceil(ruler.getBoundingClientRect().width + 4) + "px"; }
+    function fill(x, L) { x.innerHTML = ""; L.forEach(function (t) { var o = document.createElement("option"); o.textContent = t; x.appendChild(o); }); }
+    function upd() {
+      var k = f.what.options[f.what.selectedIndex].getAttribute("data-g");
+      if (kind && k !== kind) { fill(f.state, D[k][0].map(function (r) { return r[0]; })); fill(f.to, D[k][1]); }
+      kind = k;
+      D[k][0].forEach(function (r) { if (r[0] === f.state.value) ans.textContent = r[1]; });
+      go.href = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent("Здравствуйте! У меня " + f.what.value + ", " + f.state.value + ". Нахожусь " + f.where.value + ". Отвезти " + f.to.value + ".");
+      Object.keys(f).forEach(function (n) { fit(f[n]); });
+    }
+    Object.keys(f).forEach(function (n) { f[n].addEventListener("change", upd); });
+    upd(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(upd); window.addEventListener("resize", upd);
   });
   /* геолокация → WhatsApp: координаты вставляются в сообщение, на сервер не уходят */
   function geo(btn) {
-    var box = btn && btn.closest("section") && btn.closest("section").querySelector("[data-geo-s]"), t = function (s) { if (box) box.textContent = s; };
+    var box = btn && btn.closest("section,footer") && btn.closest("section,footer").querySelector("[data-geo-s]"), t = function (s) { if (box) box.textContent = s; };
     if (!navigator.geolocation) return t("Телефон не отдаёт геолокацию. Напишите адрес или километр трассы в WhatsApp.");
     t("Определяем, где вы…"); if (btn) btn.disabled = true;
     navigator.geolocation.getCurrentPosition(function (p) {

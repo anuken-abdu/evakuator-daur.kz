@@ -1,5 +1,4 @@
 dist/
 __pycache__/
-assets/img/og/.cache.json
 *.pyc
 node_modules/
