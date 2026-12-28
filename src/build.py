@@ -277,7 +277,7 @@ def build_guides():
 
 def build_misc():
     allq = FAQ + CARS_EXTRA; mq = [q for q in FAQ_M if q[0] not in [x[0] for x in allq]] + [q for s in MANIP for q in s["faq"][:1] if q[0] not in [x[0] for x in FAQ_M]]
-    body = f"""{ph("Вопросы и ответы", "Вызов, цена, межгород, кран и работа с компаниями.")}{sec("Об эвакуаторе", qa(allq), "", "sec-g")}{sec("О манипуляторе", qa(mq))}{call()}"""
+    body = f"""{ph("Вопросы и ответы", "Вызов, цена, межгород, кран и работа с компаниями.")}{sec("Об эвакуаторе", qa(allq))}{sec("О манипуляторе", qa(mq), "", "sec-g")}{call()}"""
     write("/voprosy/", page("/voprosy/", f"Вопросы об эвакуаторе и манипуляторе в Таразе — {BRAND}", "Как вызвать эвакуатор в Таразе, от чего зависит цена, какие грузы поднимает кран, как работаем по трассе и на межгороде. Ответы и телефон.", body, "/voprosy/", [ld_faq(allq + mq)], crumbs=[("/voprosy/", "Вопросы")], og_title="Вопросы и ответы"))
     ct = f"""<dl class="ci ci-c"><div><dt>Телефон</dt><dd><a href="tel:{TEL}" data-ev="call">{PHONE_LOCAL}</a></dd></div>
 <div><dt>WhatsApp</dt><dd><a href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa">{PHONE_LOCAL}</a></dd></div>
