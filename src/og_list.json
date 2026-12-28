@@ -1,0 +1,198 @@
+{
+ "/": [
+  "home",
+  "Эвакуатор и манипулятор в Таразе"
+ ],
+ "/evakuator/": [
+  "evakuator",
+  "Эвакуатор в Таразе"
+ ],
+ "/manipulyator/": [
+  "manipulyator",
+  "Манипулятор в Таразе"
+ ],
+ "/evakuator/legkovye/": [
+  "evakuator-legkovye",
+  "Легковые автомобили"
+ ],
+ "/evakuator/vnedorozhniki/": [
+  "evakuator-vnedorozhniki",
+  "Внедорожники и кроссоверы"
+ ],
+ "/evakuator/posle-dtp/": [
+  "evakuator-posle-dtp",
+  "Эвакуация после ДТП"
+ ],
+ "/evakuator/polomka-na-doroge/": [
+  "evakuator-polomka-na-doroge",
+  "Поломка на дороге"
+ ],
+ "/evakuator/gruzovoy/": [
+  "evakuator-gruzovoy",
+  "Микроавтобусы и грузовики"
+ ],
+ "/evakuator/spectehnika/": [
+  "evakuator-spectehnika",
+  "Спецтехника и мототехника"
+ ],
+ "/manipulyator/strojmaterialy/": [
+  "manipulyator-strojmaterialy",
+  "Стройматериалы"
+ ],
+ "/manipulyator/bytovki-i-kontejnery/": [
+  "manipulyator-bytovki-i-kontejnery",
+  "Бытовки и контейнеры"
+ ],
+ "/manipulyator/oborudovanie/": [
+  "manipulyator-oborudovanie",
+  "Станки и оборудование"
+ ],
+ "/manipulyator/pogruzka/": [
+  "manipulyator-pogruzka",
+  "Погрузка и разгрузка краном"
+ ],
+ "/2v1/": [
+  "2v1",
+  "Эвакуатор-манипулятор 2 в 1"
+ ],
+ "/mezhgorod/": [
+  "mezhgorod",
+  "Межгород по Казахстану"
+ ],
+ "/mezhgorod/taraz-almaty/": [
+  "mezhgorod-taraz-almaty",
+  "Эвакуатор Тараз — Алматы"
+ ],
+ "/mezhgorod/taraz-shymkent/": [
+  "mezhgorod-taraz-shymkent",
+  "Эвакуатор Тараз — Шымкент"
+ ],
+ "/mezhgorod/taraz-astana/": [
+  "mezhgorod-taraz-astana",
+  "Эвакуатор Тараз — Астана"
+ ],
+ "/mezhgorod/taraz-karaganda/": [
+  "mezhgorod-taraz-karaganda",
+  "Эвакуатор Тараз — Караганда"
+ ],
+ "/mezhgorod/taraz-kyzylorda/": [
+  "mezhgorod-taraz-kyzylorda",
+  "Эвакуатор Тараз — Кызылорда"
+ ],
+ "/mezhgorod/taraz-turkestan/": [
+  "mezhgorod-taraz-turkestan",
+  "Эвакуатор Тараз — Туркестан"
+ ],
+ "/mezhgorod/taraz-taldykorgan/": [
+  "mezhgorod-taraz-taldykorgan",
+  "Эвакуатор Тараз — Талдыкорган"
+ ],
+ "/mezhgorod/taraz-balkhash/": [
+  "mezhgorod-taraz-balkhash",
+  "Эвакуатор Тараз — Балхаш"
+ ],
+ "/mezhgorod/taraz-semey/": [
+  "mezhgorod-taraz-semey",
+  "Эвакуатор Тараз — Семей"
+ ],
+ "/mezhgorod/taraz-ust-kamenogorsk/": [
+  "mezhgorod-taraz-ust-kamenogorsk",
+  "Эвакуатор Тараз — Усть-Каменогорск"
+ ],
+ "/mezhgorod/taraz-pavlodar/": [
+  "mezhgorod-taraz-pavlodar",
+  "Эвакуатор Тараз — Павлодар"
+ ],
+ "/mezhgorod/taraz-kokshetau/": [
+  "mezhgorod-taraz-kokshetau",
+  "Эвакуатор Тараз — Кокшетау"
+ ],
+ "/mezhgorod/taraz-petropavlovsk/": [
+  "mezhgorod-taraz-petropavlovsk",
+  "Эвакуатор Тараз — Петропавловск"
+ ],
+ "/mezhgorod/taraz-kostanay/": [
+  "mezhgorod-taraz-kostanay",
+  "Эвакуатор Тараз — Костанай"
+ ],
+ "/mezhgorod/taraz-zhezkazgan/": [
+  "mezhgorod-taraz-zhezkazgan",
+  "Эвакуатор Тараз — Жезказган"
+ ],
+ "/mezhgorod/taraz-aktobe/": [
+  "mezhgorod-taraz-aktobe",
+  "Эвакуатор Тараз — Актобе"
+ ],
+ "/mezhgorod/taraz-uralsk/": [
+  "mezhgorod-taraz-uralsk",
+  "Эвакуатор Тараз — Уральск"
+ ],
+ "/mezhgorod/taraz-atyrau/": [
+  "mezhgorod-taraz-atyrau",
+  "Эвакуатор Тараз — Атырау"
+ ],
+ "/mezhgorod/taraz-aktau/": [
+  "mezhgorod-taraz-aktau",
+  "Эвакуатор Тараз — Актау"
+ ],
+ "/rajony/": [
+  "rajony",
+  "Районы Тараза и область"
+ ],
+ "/rajony/zhanatas/": [
+  "rajony-zhanatas",
+  "Эвакуатор и манипулятор в Жанатасе"
+ ],
+ "/rajony/karatau/": [
+  "rajony-karatau",
+  "Эвакуатор и манипулятор в Каратау"
+ ],
+ "/rajony/shu/": [
+  "rajony-shu",
+  "Эвакуатор и манипулятор в Шу"
+ ],
+ "/rajony/korday/": [
+  "rajony-korday",
+  "Эвакуатор и манипулятор в Кордае"
+ ],
+ "/rajony/merke/": [
+  "rajony-merke",
+  "Эвакуатор и манипулятор в Мерке"
+ ],
+ "/rajony/kulan/": [
+  "rajony-kulan",
+  "Эвакуатор и манипулятор в Кулане"
+ ],
+ "/sovety/": [
+  "sovety",
+  "Советы водителям"
+ ],
+ "/sovety/chto-delat-posle-dtp/": [
+  "sovety-chto-delat-posle-dtp",
+  "Что делать после ДТП: когда вызывать эвакуатор"
+ ],
+ "/sovety/buksirovka-avtomata/": [
+  "sovety-buksirovka-avtomata",
+  "Можно ли буксировать автомобиль с автоматом"
+ ],
+ "/sovety/kak-podgotovit-gruz-dlya-manipulyatora/": [
+  "sovety-kak-podgotovit-gruz-dlya-manipulyatora",
+  "Как подготовить груз и место для манипулятора"
+ ],
+ "/voprosy/": [
+  "voprosy",
+  "Вопросы и ответы"
+ ],
+ "/kontakty/": [
+  "kontakty",
+  "Контакты"
+ ],
+ "/politika/": [
+  "politika",
+  "Политика конфиденциальности"
+ ],
+ "/prilozhenie/": [
+  "prilozhenie",
+  "Приложение"
+ ]
+}
