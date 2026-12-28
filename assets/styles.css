@@ -234,3 +234,6 @@ p{margin:0;text-wrap:pretty}
 
 @media (min-width:1181px){.rt:not(.rt-m){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1400px){.rt:not(.rt-m){grid-template-columns:repeat(6,minmax(0,1fr))}.rt:not(.rt-m) a{padding:0 16px;font-size:clamp(16px,1.1vw,21px);white-space:nowrap}}
+
+@media (max-width:767px){.rt a{padding:0 12px;gap:6px;letter-spacing:-.03em}}
+@media (max-width:389px){.rt a{font-size:15px;padding:0 10px}}
