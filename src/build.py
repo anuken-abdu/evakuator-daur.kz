@@ -170,7 +170,7 @@ def two(link=True):
     pics = f'<div class="tw-p"><figure>{shot("evak", "(min-width: 768px) 46vw, 92vw")}<figcaption>Едет как эвакуатор</figcaption></figure><figure>{shot("manip", "(min-width: 768px) 46vw, 92vw")}<figcaption>Работает как манипулятор</figcaption></figure></div>'
     return sec("Почему 2 в 1 удобнее", pics + f'<ul class="tw">{li}</ul>', "Одна машина с платформой и краном. Там, где обычный эвакуатор вызывает второй кран, мы справляемся сами.", "sec-l", ("Подробнее о машине", "/2v1/") if link else None)
 
-def steps(): return '<ol class="stp">' + "".join(f"<li><b>{t}</b><p>{d}</p></li>" for t, d in STEPS) + "</ol>"
+def steps(L=STEPS): return '<ol class="stp">' + "".join(f"<li><b>{t}</b><p>{d}</p></li>" for t, d in L) + "</ol>"
 MP = {"karaganda": "", "astana": "", "pavlodar": "", "ust-kamenogorsk": "mb", "balkhash": "", "almaty": "", "zhezkazgan": "ml", "shymkent": "mb", "kokshetau": "", "petropavlovsk": "", "kostanay": "ml", "aktobe": "mt", "uralsk": "mt", "atyrau": "ml", "aktau": "ml", "kyzylorda": "ml", "turkestan": "ml", "taldykorgan": "", "semey": "mt"}
 def routes(exclude=None, cls=""):
     return f'<ul class="rt{cls}">' + "".join(f'<li><a href="/mezhgorod/taraz-{r[0]}/">{r[1]}{ic("arrow")}</a></li>' for r in ROUTES if r[0] != exclude) + "</ul>"
@@ -185,7 +185,7 @@ def mezh(link=True): return sec("Межгород по всему Казахст
 def areas():
     t = ", ".join(f'<a href="/rajony/{x["slug"]}/">{x["name"]}</a>' for x in TOWNS)
     return f'<div class="ar"><div><h3>Микрорайоны и массивы Тараза</h3><p>{", ".join(AREAS)} и весь город</p></div><div><h3>Жамбылская область</h3><p>{t}, {", ".join(VILLAGES)}</p></div></div>'
-def call_info(): return '<dl class="ci">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in CALL_INFO) + "</dl>"
+def call_info(L=CALL_INFO): return '<dl class="ci">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in L) + "</dl>"
 def faq_html(faq): return '<div class="faq">' + "".join(f'<details{" open" if i == 0 else ""}><summary>{q}{ic("chev")}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(faq)) + "</div>"
 def ck(items): return '<ul class="ck">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 def band(title="Нужна машина?", sub="Скажите, где вы и что везём. Назовём цену до выезда."):
@@ -214,13 +214,14 @@ def build_hubs():
          f"Эвакуатор в Таразе: вызов по городу, области и межгород — {BRAND}", f"Услуги эвакуатора в Таразе: легковые, внедорожники, после ДТП, поломка на трассе. Цена до выезда. Тел. {PHONE_LOCAL}.", "Эвакуатор", MANIP, "manipulyator", "Манипулятор"),
         ("manipulyator", MANIP, "Манипулятор в Таразе", "Поднимаем, везём и ставим на место: стройматериалы, бытовки, станки и оборудование. Погрузчик и грузчики не нужны.", "manip",
          f"Услуги манипулятора в Таразе: погрузка и доставка — {BRAND}", f"Манипулятор в Таразе: стройматериалы, бытовки, оборудование, погрузка и разгрузка краном. По области и межгород. Тел. {PHONE_LOCAL}.", "Манипулятор", EVAK, "evakuator", "Эвакуатор")):
-        url = f"/{hub}/"
-        body = f"""{ph(h1, lead, k)}{sec("Что перевозим" if hub == "evakuator" else "Что делаем", rows(items, hub))}{sec("Как вызвать", steps(), "", "sec-l")}{sec("Что сказать при звонке", call_info(), "Так быстрее найдём вас и назовём цену.", "sp")}{two()}{sec("Вопросы", faq_html(FAQ), "", "sp")}{sec(on, rows(other, oh), "Та же машина, вторая работа.", "sec-w")}{band()}"""
-        write(url, page(url, title, desc, body, url, [ld_svc(h1, lead, url, st), ld_faq(FAQ)], crumbs=[(url, st)], og_title=h1))
+        url = f"/{hub}/"; HOW, ST, CI, CS, FQ = ("Как вызвать", STEPS, CALL_INFO, "Так быстрее найдём вас и назовём цену.", FAQ) if hub == "evakuator" else ("Как заказать", STEPS_M, CALL_INFO_M, "Так сразу подберём машину и назовём цену.", FAQ_M)
+        body = f"""{ph(h1, lead, k)}{sec("Что перевозим" if hub == "evakuator" else "Что делаем", rows(items, hub))}{sec(HOW, steps(ST), "", "sec-l")}{sec("Что сказать при звонке", call_info(CI), CS, "sp")}{two()}{sec("Вопросы", faq_html(FQ), "", "sp")}{sec(on, rows(other, oh), "Та же машина, вторая работа.", "sec-w")}{band()}"""
+        write(url, page(url, title, desc, body, url, [ld_svc(h1, lead, url, st), ld_faq(FQ)], crumbs=[(url, st)], og_title=h1))
     for hub, s in ALL_SVC:
+        HOW, ST, CI, CS, FQ = ("Как вызвать", STEPS, CALL_INFO, "Так быстрее найдём вас и назовём цену.", FAQ) if hub == "evakuator" else ("Как заказать", STEPS_M, CALL_INFO_M, "Так сразу подберём машину и назовём цену.", FAQ_M)
         url = URL_OF(hub, s); k = "evak" if hub == "evakuator" else "manip"; items = EVAK if hub == "evakuator" else MANIP; st = "Эвакуатор" if hub == "evakuator" else "Манипулятор"
-        fq = s["faq"] + FAQ[1:4]
-        body = f"""{ph(s["name"], s["text"], k)}{sec("Что делаем", ck(s["points"]), "", "sp")}{sec("Как вызвать", steps(), "", "sec-l")}{sec("Что сказать при звонке", call_info(), "Так быстрее найдём вас и назовём цену.", "sp")}{sec("Вопросы", faq_html(fq), "", "sp sec-w")}{sec("Другие услуги", rows(items, hub, s["slug"]), "", "sec-l")}{band()}"""
+        fq = s["faq"] + [q for q in FQ[1:5] if q[0] not in [x[0] for x in s["faq"]]][:3]
+        body = f"""{ph(s["name"], s["text"], k)}{sec("Что делаем", ck(s["points"]), "", "sp")}{sec(HOW, steps(ST), "", "sec-l")}{sec("Что сказать при звонке", call_info(CI), CS, "sp")}{sec("Вопросы", faq_html(fq), "", "sp sec-w")}{sec("Другие услуги", rows(items, hub, s["slug"]), "", "sec-l")}{band()}"""
         write(url, page(url, f'{s["name"]} — {BRAND}', f'{s["text"]} Тел. {PHONE_LOCAL}.', body, f"/{hub}/", [ld_svc(s["name"], s["text"], url, st), ld_faq(fq)], crumbs=[(f"/{hub}/", st), (url, s["short"])], og_title=s["short"]))
 
 def build_two():

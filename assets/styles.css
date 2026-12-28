@@ -191,7 +191,7 @@ p{margin:0;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.dots i{animation:none}}
 
 .fab-tel{color:#fff!important}.fab-b,.fl-b{border-radius:27px!important}.fab-wa{border-radius:27px!important}
-@media (min-width:768px){.top .fab{opacity:0;pointer-events:none}}
+@media (min-width:768px){.top .fab{opacity:0;pointer-events:none;visibility:hidden}}
 /* адаптив */
 @media (max-width:1360px){.nav ul{gap:16px}.nav a{font-size:16px}.hdr-in{gap:18px}.logo span{font-size:22px}.hdr-ph{font-size:18px;padding:0 18px}}
 @media (max-width:1180px){.mp a{display:none}.rt-m{display:grid;margin-top:24px}}
@@ -231,3 +231,6 @@ p{margin:0;text-wrap:pretty}
   .fl-b{width:46px;height:46px}
   .chat{inset:0;width:auto;height:100svh;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 }
+
+@media (min-width:1181px){.rt:not(.rt-m){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1400px){.rt:not(.rt-m){grid-template-columns:repeat(6,minmax(0,1fr))}.rt:not(.rt-m) a{padding:0 16px;font-size:clamp(16px,1.1vw,21px);white-space:nowrap}}
