@@ -4,7 +4,7 @@
 BRAND = "Эвакуатор Даур"
 DOMAIN = "evakuator-daur.kz"
 SITE = "https://evakuator-daur.kz"
-API = "https://evakuator-daur.vercel.app"
+API = ""   # свой домен: *.vercel.app открывается не у всех в Казахстане
 PHONE = "+7 777 530 71 09"
 PHONE_LOCAL = "8 777 530 71 09"
 TEL = "+77775307109"
