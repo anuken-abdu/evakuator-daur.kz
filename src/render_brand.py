@@ -19,13 +19,18 @@ async def main():
         L = json.loads((ROOT / "src/og_list.json").read_text("utf-8"))
         for key, t in L.values():
             await g.set_content(og(t, key)); await g.wait_for_timeout(60); await g.screenshot(path=str(OUT / f"{key}.jpg"), type="jpeg", quality=88)
+        # значок вкладки рисуем отдельно (src/favicon.svg): логотип целиком в 16 px не читается
+        sv = (ROOT / "src/favicon.svg").read_text(); ims = []
+        for z in (48, 32, 16):
+            await g.set_viewport_size({"width": z, "height": z}); await g.set_content("<style>*{margin:0}svg{display:block;width:100vw;height:100vh}</style>" + sv)
+            await g.screenshot(path=str(OUT / "_f.png"), omit_background=True); ims.append(Image.open(OUT / "_f.png").convert("RGBA").copy())
+        (OUT / "_f.png").unlink(); ims[1].save(A / "favicon-32.png"); (A / "favicon.svg").write_text(sv)
+        ims[0].save(A / "favicon.ico", sizes=[(48, 48), (32, 32), (16, 16)], append_images=ims[1:])
         await b.close(); print("og:", len(L))
     lg = Image.open(ROOT / "src/logo.png").convert("RGBA")
     def icon(z, k):
         im = Image.new("RGB", (z, z), (8, 13, 13)); d = round(z * k); x = lg.resize((d, d), Image.LANCZOS); im.paste(x, ((z - d) // 2,) * 2, x); return im
     icon(512, .97).save(A / "icon-512.png"); icon(512, .78).save(A / "icon-maskable-512.png"); icon(192, .97).save(A / "icon-192.png"); icon(180, .94).save(A / "apple-touch-icon.png")
     icon(640, .92).save(A / "img/bot.jpg", quality=92)
-    # мелкий значок вкладки: только крюк, весь круг в 32 px не читается
-    r = lg.width / 1209; hk = Image.new("RGB", lg.size, (8, 13, 13)); hk.paste(lg, (0, 0), lg); hk = hk.crop(tuple(round(v * r) for v in (403, 240, 823, 660)))
-    hk.resize((32, 32), Image.LANCZOS).save(A / "favicon-32.png"); hk.save(A / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+
 asyncio.run(main())
