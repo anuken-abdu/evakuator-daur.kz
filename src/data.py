@@ -15,9 +15,9 @@ GEO_REGION = "KZ-ZHA"
 WORK_24 = False          # подтвердить у клиента
 HOURS = "Круглосуточно, без выходных" if WORK_24 else ""
 GTM_ID = "GTM-KVNBCDLK"              # GTM-…
-GADS_ID = ""             # AW-…
-GADS_CALL_LABEL = ""
-GADS_WA_LABEL = ""
+GADS_ID = "AW-18669388883"             # AW-…
+GADS_CALL_LABEL = "3XePCPXo8dkdENOIocZF"
+GADS_WA_LABEL = "haH0CPjo8dkdENOIocZF"
 DEV_NAME = "Anuken"
 DEV_URL = "https://wa.me/77074534518"
 
