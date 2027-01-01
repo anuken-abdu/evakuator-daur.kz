@@ -99,7 +99,8 @@ def page(url, title, desc, body, cur="", ld=(), crumbs=None, og=None, og_title=N
     lds = [ORG] + list(ld)
     if crumbs: lds.append(ld_crumbs([("/", "Главная")] + crumbs))
     if url == "/": lds.append({"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE + "/", "inLanguage": "ru"})
-    gtm = (f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());</script>') if GTM_ID else \
+    ga = f'gtag("config","{GA_ID}");' if GA_ID else ""
+    gtm = (f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());{ga}</script>') if GTM_ID else \
           (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GADS_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag("js",new Date());gtag("config","{GADS_ID}");</script>' if GADS_ID else "")
     cr = ""
     if crumbs:
@@ -295,7 +296,7 @@ def build_misc():
     write("/kontakty/", page("/kontakty/", f"Контакты {BRAND}: {PHONE_LOCAL}, Тараз", f"{BRAND}: телефон и WhatsApp {PHONE_LOCAL}. Эвакуатор и манипулятор в Таразе и по Казахстану.", body, "/kontakty/", crumbs=[("/kontakty/", "Контакты")], og_title="Контакты"))
     S = [("Какие данные мы получаем", "Сайт не собирает персональные данные через формы. Геолокацию берём только по вашему нажатию и сразу вставляем в сообщение WhatsApp, на сервер она не отправляется. Если вы звоните или пишете в WhatsApp, мы видим номер телефона и ваши сообщения."),
          ("Зачем", "Чтобы связаться с вами, уточнить детали и выполнить заказ."),
-         ("Аналитика", "Сайт может использовать сервисы веб-аналитики, которые собирают обезличенные данные о посещениях и нажатиях."),
+         ("Аналитика", 'Сайт использует Google Аналитику и Google Рекламу. Они сохраняют в браузере файлы cookie и собирают обезличенные данные о посещениях и нажатиях. <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener">Как Google использует эти данные</a>. Файлы cookie можно отключить в настройках браузера.'),
          ("Передача третьим лицам", "Мы не передаём ваши данные третьим лицам, кроме случаев, предусмотренных законодательством Республики Казахстан."),
          ("Обращения", f"По вопросам обработки данных звоните или пишите: {PHONE_LOCAL}.")]
     body = f"""<section class="ph ph-e"><div class="wrap"><!--CRUMBS--><h1 class="h1-s">Политика конфиденциальности</h1><p class="lead">Как сайт {DOMAIN} обрабатывает данные посетителей.</p></div></section>

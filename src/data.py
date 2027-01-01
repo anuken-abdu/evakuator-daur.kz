@@ -17,6 +17,7 @@ HOURS = "Круглосуточно, без выходных" if WORK_24 else ""
 # Оценки в 2ГИС (проверено 01.01.2027): город, оценка, карточка
 GIS = [("Тараз", 5.0, "https://2gis.kz/taraz/firm/70000001113630530"), ("Шымкент", 4.2, "https://2gis.kz/shymkent/firm/70000001118022995")]
 GTM_ID = "GTM-KVNBCDLK"              # GTM-…
+GA_ID = "G-Y99QKESLE9"                # Google Аналитика 4
 GADS_ID = "AW-18669388883"             # AW-…
 GSC_FILE = "google777f43001f390822"   # подтверждение Google Search Console
 GADS_CALL_LABEL = "3XePCPXo8dkdENOIocZF"
