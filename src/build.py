@@ -337,6 +337,7 @@ def build_meta():
     sm = "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{'1.0' if u == '/' else '0.8'}</priority></url>\n" for u in urls)
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n', encoding="utf-8")
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Bingbot", "YandexBot"]
+    (DIST / f"{GSC_FILE}.html").write_text(f"google-site-verification: {GSC_FILE}.html", encoding="utf-8")  # Search Console: не удалять
     (DIST / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /stats/\n\n" + "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     ll = [f"# {BRAND}", "", f"> {LEAD}", "", "## Главное", f"- Город: {CITY} (Казахстан), микрорайоны {', '.join(AREAS)}; область: {', '.join(SUBURBS + VILLAGES)}; межгород по всему Казахстану",
           f"- Телефон: {PHONE_LOCAL} ({PHONE}), WhatsApp: https://wa.me/{WA} (можно прислать геолокацию и фото)"] + ([f"- Режим работы: {HOURS}"] if HOURS else []) + [

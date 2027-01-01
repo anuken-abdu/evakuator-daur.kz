@@ -18,6 +18,7 @@ HOURS = "Круглосуточно, без выходных" if WORK_24 else ""
 GIS = [("Тараз", 5.0, "https://2gis.kz/taraz/firm/70000001113630530"), ("Шымкент", 4.2, "https://2gis.kz/shymkent/firm/70000001118022995")]
 GTM_ID = "GTM-KVNBCDLK"              # GTM-…
 GADS_ID = "AW-18669388883"             # AW-…
+GSC_FILE = "google777f43001f390822"   # подтверждение Google Search Console
 GADS_CALL_LABEL = "3XePCPXo8dkdENOIocZF"
 GADS_WA_LABEL = "haH0CPjo8dkdENOIocZF"
 DEV_NAME = "Anuken"
