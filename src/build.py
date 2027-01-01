@@ -77,7 +77,7 @@ ORG = {"@context": "https://schema.org", "@type": ["AutomotiveBusiness", "LocalB
        "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "contactType": "customer service", "availableLanguage": ["ru", "kk"]},
        "knowsAbout": ["Эвакуатор", "Манипулятор", "Эвакуатор-манипулятор", "Эвакуация автомобиля после ДТП", "Перевозка автомобилей", "Доставка стройматериалов краном"],
        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Услуги", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": SITE + URL_OF(h, s)}} for h, s in ALL_SVC]},
-       "sameAs": [f"https://wa.me/{WA}"]}
+       "sameAs": [f"https://wa.me/{WA}"] + [g[2] for g in GIS]}
 if WORK_24:
     ORG["openingHoursSpecification"] = {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}
 
@@ -207,6 +207,14 @@ def ph(h1, lead, k=None):
     hk = f'<svg class="ph-hk" viewBox="0 0 900 110" aria-hidden="true" focusable="false"><path d="M450-400V18" stroke="#fff" stroke-width="6" fill="none"/>{hook(450, 23, .85)}<path d="M453 51 8 106M453 51l439 55" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg>' if k == "manip" else ""
     return f'''<section class="ph {"ph-m" if k == "manip" else "ph-e"}"><div class="wrap"><!--CRUMBS-->{hk}<h1>{NB(h1)}</h1><div class="ph-b"><p class="lead">{lead}</p><div class="cta">{tel()}{wa()}</div></div></div></section>'''
 def band(*a): return ""
+STAR = "M12 1.8l3.15 6.55 7.2.95-5.27 4.98 1.33 7.14L12 17.95l-6.41 3.47 1.33-7.14L1.65 9.3l7.2-.95z"
+def gis():
+    """Оценки клиентов в 2ГИС: цифра, звёзды, ссылка на карточку с отзывами."""
+    row = "".join(f'<path d="{STAR}" transform="translate({i * 26})"/>' for i in range(5))
+    def one(city, r, url):
+        n = f"{r:.1f}".replace(".", ","); k = int(r) * 26 + (r - int(r)) * 24
+        return f'''<li><a href="{url}/tab/reviews" target="_blank" rel="noopener"><b>{n}</b><span class="gs-t"><strong>{city}</strong><svg viewBox="0 0 128 24" role="img" aria-label="Оценка {n} из 5"><defs><clipPath id="gs-{url[-4:]}"><path d="M0 0h{k:.1f}v24H0z"/></clipPath></defs><g fill="#3c4542">{row}</g><g fill="#9fee03" clip-path="url(#gs-{url[-4:]})">{row}</g></svg><span class="lnk">Читать отзывы</span></span></a></li>'''
+    return sec("Оценки в 2ГИС", '<ul class="gs">' + "".join(one(*g) for g in GIS) + "</ul>", "", "sec-k")
 
 # ---------- страницы ----------
 KIND = {"legkovye": ("легковой автомобиль", None), "vnedorozhniki": ("внедорожник", None), "posle-dtp": ("легковой автомобиль", "после ДТП"), "polomka-na-doroge": ("легковой автомобиль", "не заводится"), "gruzovoy": ("микроавтобус", None), "spectehnika": ("спецтехника", None),
@@ -216,6 +224,7 @@ def build_home():
 {call()}
 {split()}
 {mezh()}
+{gis()}
 {sec("Спрашивают чаще всего", qa(FAQ[:6]), "", "sec-g", ("Все вопросы", "/voprosy/"))}"""
     write("/", page("/", f"Эвакуатор в Таразе и манипулятор 2 в 1, межгород — {BRAND}", f"Эвакуатор и манипулятор в Таразе в одной машине. Перевозим автомобили на платформе, поднимаем грузы краном. По области и всему Казахстану. Тел. {PHONE_LOCAL}.", body, "/", [ld_faq(FAQ[:6])], og_title="Эвакуатор и манипулятор в Таразе"))
 
@@ -282,7 +291,7 @@ def build_misc():
     ct = f"""<dl class="ci ci-c"><div><dt>Телефон</dt><dd><a href="tel:{TEL}" data-ev="call">{PHONE_LOCAL}</a></dd></div>
 <div><dt>WhatsApp</dt><dd><a href="{WA_URL()}" target="_blank" rel="noopener" data-ev="wa">{PHONE_LOCAL}</a></dd></div>
 {f'<div><dt>Режим работы</dt><dd>{HOURS}</dd></div>' if HOURS else ""}<div><dt>Где работаем</dt><dd>{CITY}, Жамбылская область и весь Казахстан</dd></div></dl>"""
-    body = f"""{ph("Контакты", "Звоните или пишите в WhatsApp. Геолокация и фото помогут приехать быстрее.")}{sec("Связь", ct)}{call()}"""
+    body = f"""{ph("Контакты", "Звоните или пишите в WhatsApp. Геолокация и фото помогут приехать быстрее.")}{sec("Связь", ct)}{gis()}{call()}"""
     write("/kontakty/", page("/kontakty/", f"Контакты {BRAND}: {PHONE_LOCAL}, Тараз", f"{BRAND}: телефон и WhatsApp {PHONE_LOCAL}. Эвакуатор и манипулятор в Таразе и по Казахстану.", body, "/kontakty/", crumbs=[("/kontakty/", "Контакты")], og_title="Контакты"))
     S = [("Какие данные мы получаем", "Сайт не собирает персональные данные через формы. Геолокацию берём только по вашему нажатию и сразу вставляем в сообщение WhatsApp, на сервер она не отправляется. Если вы звоните или пишете в WhatsApp, мы видим номер телефона и ваши сообщения."),
          ("Зачем", "Чтобы связаться с вами, уточнить детали и выполнить заказ."),
